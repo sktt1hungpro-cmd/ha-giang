@@ -1,14 +1,14 @@
 {
-  "name": "Hà Giang 4N3Đ",
+  "name": "Hà Giang",
   "short_name": "Hà Giang",
   "description": "Lộ trình Hà Giang tự lái: điểm dừng, chỉ đường, cảnh báo lệch tuyến, dùng được khi mất sóng",
   "lang": "vi",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0E5A4A",
-  "theme_color": "#0E5A4A",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
