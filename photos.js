@@ -223,3 +223,76 @@ window.POSE_PHOTOS = {
   "page": "https://commons.wikimedia.org/wiki/File:C%E1%BB%99t_c%E1%BB%9D_L%C5%A9ng_C%C3%BA.JPG"
  }
 };
+/* Ảnh người thật để xem dáng (photos/r-*.webp), không chụp ở Hà Giang */
+window.REAL_PHOTOS = {
+ "hug": {
+  "alt": "Dáng ôm vai",
+  "by": "Vinícius Costa",
+  "lic": "Unsplash",
+  "licurl": "https://unsplash.com/license",
+  "page": "https://unsplash.com/photos/4reXEdBskNo"
+ },
+ "hold": {
+  "alt": "Dáng nắm tay",
+  "by": "Fotógrafo Samuel Cruz",
+  "lic": "Unsplash",
+  "licurl": "https://unsplash.com/license",
+  "page": "https://unsplash.com/photos/qRK-J9qENi8"
+ },
+ "open": {
+  "alt": "Dáng dang tay",
+  "by": "Abhishek Tirkey",
+  "lic": "Unsplash",
+  "licurl": "https://unsplash.com/license",
+  "page": "https://unsplash.com/photos/otCTfgTyMzs"
+ },
+ "sit": {
+  "alt": "Dáng ngồi một mình",
+  "by": "Charles DeLoye",
+  "lic": "Unsplash",
+  "licurl": "https://unsplash.com/license",
+  "page": "https://unsplash.com/photos/KcPOIFaQDzo"
+ },
+ "sit2": {
+  "alt": "Dáng ngồi cạnh nhau",
+  "by": "sara russo",
+  "lic": "Unsplash",
+  "licurl": "https://unsplash.com/license",
+  "page": "https://unsplash.com/photos/1y0W8irmJHs"
+ },
+ "up": {
+  "alt": "Dáng nhóm giơ tay",
+  "by": "leo_visions_",
+  "lic": "Unsplash",
+  "licurl": "https://unsplash.com/license",
+  "page": "https://unsplash.com/photos/3MsXe_ZlcCA"
+ },
+ "up4": {
+  "alt": "Dáng nhóm trên đá",
+  "by": "Vitaly Gariev",
+  "lic": "Unsplash",
+  "licurl": "https://unsplash.com/license",
+  "page": "https://unsplash.com/photos/xeP6NQYIG-E"
+ },
+ "hat": {
+  "alt": "Dáng đội mũ",
+  "by": "sayan Nath",
+  "lic": "Unsplash",
+  "licurl": "https://unsplash.com/license",
+  "page": "https://unsplash.com/photos/zB4_Ar7qBkE"
+ },
+ "walk": {
+  "alt": "Dáng đi trong rừng",
+  "by": "Samuel Sternberg",
+  "lic": "Unsplash",
+  "licurl": "https://unsplash.com/license",
+  "page": "https://unsplash.com/photos/RIyuf5JemFw"
+ },
+ "back": {
+  "alt": "Dáng ngồi tựa lưng",
+  "by": "Pedro Andrade",
+  "lic": "Unsplash",
+  "licurl": "https://unsplash.com/license",
+  "page": "https://unsplash.com/photos/z9IjOLi_xco"
+ }
+};

@@ -8,7 +8,7 @@
    ============================================================ */
 window.TRIP = {
   title: 'Hà Giang 4N3Đ',
-  version: '0.3 (22/12/2026)',
+  version: '0.4 (22/12/2026)',
   speedKmh: 25,
   offRouteM: 400,      // lệch tuyến quá bao nhiêu mét thì cảnh báo
   arriveM: 150,        // vào trong bán kính này coi như đã tới
@@ -27,7 +27,7 @@ window.TRIP = {
           tip: 'Kiểm tra xe theo danh sách trong mục Chuẩn bị. Chụp ảnh 4 xe trước khi nhận. Rút đủ tiền mặt ở đây.' },
         { id: 'km0', kind: 'must', name: 'Cột mốc Km0', ll: [22.8273, 104.9842], conf: 'g', stay: 20, regroup: true,
           why: 'Ảnh mở màn của mọi chuyến đi Hà Giang.',
-          spot: 'Cột mốc bằng đá xám, có quả cầu tròn trên đỉnh, ở quảng trường. Đứng chéo để lấy cả chữ "Km0". Có thêm khung chụp "Đã tới Hà Giang" miễn phí.',
+          spot: 'Cột lớn bằng đá xám có quả cầu trên đỉnh, ở quảng trường. Ngoài ra còn một cột Km0 nhỏ sơn đỏ trắng, chụp cùng xe máy rất hợp. Có thêm khung chụp "Đã tới Hà Giang" miễn phí.',
           tip: 'Đi sớm lúc 7h30–8h còn vắng, xếp hàng ít.', tk: 'cột mốc km0 hà giang' },
         { id: 'bacsum', kind: 'must', road: true, name: 'Dốc Bắc Sum', ll: [22.9882, 104.9359], conf: 'g', stay: 20, regroup: true,
           why: 'Con dốc nhiều khúc cua đầu tiên, nhìn từ trên xuống rất đẹp.',

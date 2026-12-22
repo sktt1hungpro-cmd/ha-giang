@@ -94,3 +94,7 @@ input[type=text],input[type=tel],input[type=date]{width:100%;font:inherit;paddin
 .pcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:10px;margin-top:12px}
 .pcard .pose{width:92px;flex:none;border-radius:12px}.pcard .x{flex:1;min-width:0}.pcard b{display:block;font-size:18px;line-height:1.25}.pcard small{display:block;font-size:15px;color:var(--mute);margin-top:2px}.pcard em{display:block;font-style:normal;font-weight:600;font-size:15px;margin-top:2px}
 .pcard.fin small{color:var(--ok);font-weight:600}
+.stage{position:relative}
+.pip{position:absolute;left:12px;top:12px;width:92px;padding:0;border:3px solid #fff;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.pip b{display:block;font-size:14px;line-height:1;padding:7px 0 8px;color:var(--ink)}
+.pip.sm{width:66px;left:8px;top:8px;border-width:2px}.pip.sm b{font-size:11.5px;padding:5px 0 6px}
