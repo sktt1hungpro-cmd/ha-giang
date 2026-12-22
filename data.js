@@ -8,7 +8,7 @@
    ============================================================ */
 window.TRIP = {
   title: 'Hà Giang 4N3Đ',
-  version: '0.2 (22/12/2026)',
+  version: '0.3 (22/12/2026)',
   speedKmh: 25,
   offRouteM: 400,      // lệch tuyến quá bao nhiêu mét thì cảnh báo
   arriveM: 150,        // vào trong bán kính này coi như đã tới
@@ -126,8 +126,8 @@ window.TRIP = {
           tip: 'Buổi sáng có thể có sương, đợi 15–20 phút thường tan.', tk: 'mã pí lèng' },
         { id: 'tusan', kind: 'must', name: 'Thuyền sông Nho Quế', ll: [23.2309, 105.4266], conf: 'y', stay: 150, regroup: true,
           why: 'Hẻm vực sâu, nước xanh ngọc (tháng 3 còn mùa khô nên nước trong).',
-          spot: 'Bản đồ dẫn tới nhà ăn Bến thuyền Tu Sản, gần đập thủy điện. Đường xuống bến dốc: hỏi tại chỗ có xe đưa xuống không.',
-          tip: 'Tính cả đi xuống, đi thuyền, quay lên: 2–3 tiếng. Mua vé tại bến.',
+          spot: 'Bản đồ dẫn tới nhà ăn Bến thuyền Tu Sản, gần đập thủy điện. Báo chí nhắc tới hai bến là Xín Cái và Tà Làng: hỏi homestay ở Đồng Văn xem bến nào đang đón khách.',
+          tip: 'Vé khoảng 100 đến 150 nghìn một người, đi thuyền 30 đến 45 phút. Tính cả đường dốc xuống bến và quay lên thì mất 2 đến 3 giờ.',
           warn: 'Điểm chụp "vắt vẻo" bên sông từng gây sốt nay đã bị rào sắt.', tk: 'sông nho quế đi thuyền tu sản' },
         { id: 'meovac', kind: 'base', name: 'Ăn trưa ở Mèo Vạc', ll: [23.1644, 105.4088], conf: 'g', stay: 45, regroup: true,
           why: 'Ăn trưa gần chợ trung tâm, đổ đầy xăng.',

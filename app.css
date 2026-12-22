@@ -84,3 +84,13 @@ input[type=text],input[type=tel],input[type=date]{width:100%;font:inherit;paddin
 .arrow{width:1.4em;height:1.4em;vertical-align:-.35em;fill:var(--now)}
 [hidden]{display:none!important}
 @media (max-width:350px){.big{font-size:25px}.dsel{gap:5px;padding-left:10px;padding-right:10px}.dsel b{font-size:15px}.go{font-size:19px}}
+
+/* tạo dáng, trend */
+.pose{display:block;position:relative;overflow:hidden;width:100%;background:var(--soft)}
+.pose img{width:100%;height:100%;object-fit:cover;display:block}.pose svg{position:absolute;inset:0;width:100%;height:100%}
+.seg{display:flex;gap:8px}.seg button{flex:1;border:0;border-radius:14px;background:var(--soft);color:var(--ink);min-height:50px;font-weight:600;font-size:17px;padding:0 4px}.seg .on{background:var(--ink);color:#fff}
+.steps{list-style:none;counter-reset:n;margin:14px 0 0;padding:0}.steps li{counter-increment:n;position:relative;padding:9px 0 9px 46px;font-size:18px;line-height:1.35}
+.steps li:before{content:counter(n);position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:50%;background:var(--now);color:#fff;font-weight:700;text-align:center;line-height:32px}
+.pcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:10px;margin-top:12px}
+.pcard .pose{width:92px;flex:none;border-radius:12px}.pcard .x{flex:1;min-width:0}.pcard b{display:block;font-size:18px;line-height:1.25}.pcard small{display:block;font-size:15px;color:var(--mute);margin-top:2px}.pcard em{display:block;font-style:normal;font-weight:600;font-size:15px;margin-top:2px}
+.pcard.fin small{color:var(--ok);font-weight:600}

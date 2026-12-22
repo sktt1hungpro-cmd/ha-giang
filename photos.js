@@ -1,4 +1,4 @@
-/* Ảnh từ Wikimedia Commons, đã cắt và thu nhỏ. Giữ tên tác giả và giấy phép. */
+/* Ảnh từ Wikimedia Commons và Unsplash, đã cắt và thu nhỏ. Giữ tên tác giả và giấy phép. */
 window.PHOTOS = {
  "hg": {
   "f": "hg.webp",
@@ -173,12 +173,12 @@ window.PHOTOS = {
  },
  "tusan": {
   "f": "tusan.webp",
-  "alt": "Sông Nho Quế giữa hai vách núi",
-  "by": "NKSTTSSHNVN",
-  "lic": "CC BY-SA 4.0",
-  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:S%C3%B4ng_Nho_Qu%E1%BA%BF_2022_-_NKS.jpg",
-  "note": ""
+  "alt": "Thuyền chạy trên sông Nho Quế",
+  "note": "",
+  "by": "Harry Le",
+  "lic": "Unsplash",
+  "licurl": "https://unsplash.com/license",
+  "page": "https://unsplash.com/photos/zv6W6C6Y4YQ"
  },
  "meovac": {
   "f": "meovac.webp",
@@ -197,5 +197,29 @@ window.PHOTOS = {
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:H%C3%A0_Giang_City.jpg",
   "note": ""
+ }
+};
+/* Ảnh nền tạo dáng (photos/d-*.webp) khác với ảnh đại diện ở trên */
+window.POSE_PHOTOS = {
+ "mapileng": {
+  "alt": "Hẻm Tu Sản nhìn từ trên cao",
+  "by": "Ryan Le",
+  "lic": "Unsplash",
+  "licurl": "https://unsplash.com/license",
+  "page": "https://unsplash.com/photos/o7YAmt6QujI"
+ },
+ "tusan": {
+  "alt": "Bờ sông Nho Quế",
+  "by": "Harry Le",
+  "lic": "Unsplash",
+  "licurl": "https://unsplash.com/license",
+  "page": "https://unsplash.com/photos/zv6W6C6Y4YQ"
+ },
+ "lungcu": {
+  "alt": "Cột cờ Lũng Cú nhìn từ dưới",
+  "by": "Leminhel",
+  "lic": "phạm vi công cộng",
+  "licurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:C%E1%BB%99t_c%E1%BB%9D_L%C5%A9ng_C%C3%BA.JPG"
  }
 };

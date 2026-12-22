@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-var T = window.TRIP, R = window.ROUTES, PH = window.PHOTOS || {}, IN_APP = /HaGiangApp/.test(navigator.userAgent);
+var T = window.TRIP, R = window.ROUTES, PH = window.PHOTOS || {}, PD = window.POSE_PHOTOS || {}, PO = window.POSE, IN_APP = /HaGiangApp/.test(navigator.userAgent);
 var $ = function (s) { return document.querySelector(s); };
 var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
@@ -19,7 +19,7 @@ function ic(n) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><
 
 /* ---------- lưu trên máy ---------- */
 var KEY = 'hagiang-v1';
-var S = { view: 'home', day: 'd1', checks: {}, book: {}, prep: {}, my: {}, day1: '', skip: {}, at: null, gps: 0 };
+var S = { view: 'home', day: 'd1', checks: {}, book: {}, prep: {}, my: {}, day1: '', skip: {}, at: null, gps: 0, pm: 'doi', tr: {}, sh: 0 };
 try { var saved = JSON.parse(localStorage.getItem(KEY) || '{}'); for (var k in saved) S[k] = saved[k]; } catch (e) {}
 if (['home', 'days', 'prep'].indexOf(S.view) < 0) S.view = 'home';
 S.view = 'home';
@@ -113,6 +113,37 @@ function strip(c, i, t) { return '<div class="strip ' + c + '">' + ic(i) + '<div
 function row(a, i, b, small, cls) { return '<button class="row" data-a="' + a + '"><span class="ic ' + (cls || '') + '">' + ic(i) + '</span><span><b>' + b + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</span><i class="chev">' + ic('chev') + '</i></button>'; }
 function linkRow(h, i, b, small) { return '<a class="row" ' + ext(h) + '><span class="ic">' + ic(i) + '</span><span><b>' + b + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</span><i class="chev">' + ic('chev') + '</i></a>'; }
 
+/* ================= TẠO DÁNG và TREND ================= */
+var MODES = [['doi', 'Cặp đôi'], ['minh', 'Một mình'], ['doan', 'Cả đoàn']], EDGE = { bacsum: 1, congtroi: 1, thamma: 1, mapileng: 1 };
+function pic(file, comp, h, mini) { return '<span class="pose" style="aspect-ratio:375/' + (h || 469) + '"><img src="photos/' + file + '" alt="" ' + (mini ? 'loading="lazy"' : '') + '>' + PO.svg(comp, h, mini) + '</span>'; }
+function posePic(id, m, mini) { var p = PO.P[id]; return pic('d-' + id + '.webp', p.m[m], p.h, mini); }
+function trendPic(t, mini) { return t.pose ? posePic(t.pose, t.pm || 'minh', mini) : pic(t.hero ? PH[t.img].f : 'd-' + t.img + '.webp', t.c, 0, mini); }
+function trendsAt(id) { return PO.T.filter(function (t) { return t.at.indexOf(id) >= 0; }); }
+function trend(id) { return PO.T.filter(function (t) { return t.id === id; })[0]; }
+function place(id) { return id === 'hg' ? 'Lúc xuất phát' : STOP[id].name.replace('Ngủ ở phố', 'Phố').replace('Ngủ ở ', '').replace('Thuyền sông', 'Sông'); }
+function steps(a) { return '<ol class="steps">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>'; }
+function seg(items, cur, act) { return '<div class="seg">' + items.map(function (m) { var on = String(m[0]) === String(cur); return '<button data-a="' + act + ':' + m[0] + '" aria-pressed="' + on + '" class="' + (on ? 'on' : '') + '">' + m[1] + '</button>'; }).join('') + '</div>'; }
+function credit(c) { return c ? '<p class="credit" style="margin:18px 0 0">Ảnh nền: ' + esc(c.by) + ', ' + esc(c.lic) + '. Hình người vẽ minh họa.</p>' : ''; }
+function card(a, p, b, small, em, cls) { return '<button class="pcard ' + (cls || '') + '" data-a="' + a + '">' + p + '<span class="x"><b>' + esc(b) + '</b>' + (small ? '<small>' + esc(small) + '</small>' : '') + (em ? '<em>' + esc(em) + '</em>' : '') + '</span><i class="chev">' + ic('chev') + '</i></button>'; }
+function poseCard(id) { return PO.P[id] ? card('pose:' + id, posePic(id, S.pm, 1), 'Tạo dáng ở đây', 'Cặp đôi, một mình, cả đoàn') : ''; }
+function trendRow(t) { var d = S.tr[t.id]; return card('trend:' + t.id, trendPic(t, 1), t.t, d ? 'Đã quay' : t.at.slice(0, 2).map(place).join(', '), t.v && !d ? t.v + ' lượt xem' : '', d ? 'fin' : ''); }
+function trendsHere(id) { var a = trendsAt(id); return a.length ? '<h3 class="h">Trend quay ở đây</h3>' + a.map(trendRow).join('') : ''; }
+var curPose = '';
+function poseBody() {
+  return posePic(curPose, S.pm) + '<div class="pad" style="padding-top:12px">' + seg(MODES, S.pm, 'pm') + steps(PO.P[curPose].m[S.pm].s) + (EDGE[curPose] ? strip('gray', 'alert', 'Luôn đứng trong lan can, xa mép vực.') : '') + trendsHere(curPose) + credit(PD[curPose] || PH[curPose]) + '</div>';
+}
+function trendSheet(id) {
+  var t = trend(id), img = t.pose || t.img;
+  return trendPic(t) + '<div class="pad" style="padding-top:14px"><p class="big">' + esc(t.t) + '</p><p class="k">' + esc(t.w) + (t.v ? '. Một video mẫu có ' + t.v + ' lượt xem.' : '. Lấy từ trend bạn đã lưu.') + '</p>' + steps(t.s) + (t.n ? strip('gray', 'alert', esc(t.n)) : '') +
+    '<a class="go" ' + ext(tkQ(t.tk)) + '>' + ic('play') + 'Xem video mẫu</a><button class="done" data-a="shot:' + id + '">' + ic('check') + (S.tr[id] ? 'Bỏ đánh dấu đã quay' : 'Đã quay xong') + '</button>' + credit(t.hero ? PH[img] : PD[img] || PH[img]) + '</div>';
+}
+function shootBody() {
+  var h = '<div class="pad">' + seg([[0, 'Tạo dáng'], [1, 'Trend']], S.sh, 'sh');
+  if (!+S.sh) T.days.forEach(function (d, i) { var a = d.stops.filter(function (s) { return PO.P[s.id]; }); if (a.length) h += '<h3 class="h">Ngày ' + (i + 1) + '</h3>' + a.map(function (s) { return card('pose:' + s.id, posePic(s.id, S.pm, 1), place(s.id)); }).join(''); });
+  else h += '<h3 class="h">Đang nổi ở Hà Giang</h3>' + PO.T.filter(function (t) { return !t.mine; }).map(trendRow).join('') + '<h3 class="h">Từ trend bạn đã lưu</h3>' + PO.T.filter(function (t) { return t.mine; }).map(trendRow).join('') + '<p class="k" style="font-size:15px;margin-top:16px">Lượt xem của một video trên TikTok, xem ngày 22/12/2026. Trend đổi nhanh, gần ngày đi nhớ xem lại.</p>';
+  return h + '</div>';
+}
+
 /* ================= HÔM NAY ================= */
 function home() {
   var P = phase(); $('#title').textContent = P.p === 'trip' ? 'Ngày ' + (P.i + 1) : 'Hà Giang';
@@ -149,7 +180,7 @@ function todoCard() {
 }
 function homeBefore(P) {
   return photo('mapileng') + '<div class="pad center"><p class="k">Còn</p><p class="count">' + P.left + '</p><p class="mid"><b>ngày nữa lên đường</b></p><p class="k">' + WD[addD(dt(S.day1), -1).getDay()] + ', ' + dm(addD(dt(S.day1), -1)) + '</p>' + todoCard() +
-    '<button class="quiet" data-a="demoOn">Xem thử lúc đang đi</button></div>';
+    '<div style="margin-top:20px">' + row('shoot', 'cam', 'Cách tạo dáng và trend', 'Xem trước cho háo hức') + '</div><button class="quiet" data-a="demoOn">Xem thử lúc đang đi</button></div>';
 }
 function homeLeave() {
   return photo('mapileng') + '<div class="pad center"><p class="big">Hôm nay lên đường!</p><p class="mid" style="font-size:18px">Chiều bay ra Hà Nội, tối lên xe đêm đi Hà Giang. Ngủ sớm trên xe nhé.</p>' + todoCard() + '</div>';
@@ -190,7 +221,8 @@ function homeTrip(P) {
   else h += strip('ok', 'check', 'Đang kịp giờ');
   h += '<div style="margin-top:12px">';
   if (!pos && !Q.sim) h += row('gps', 'pin', 'Bật vị trí', 'Để app tự biết bạn đã tới đâu');
-  if (nx.spot || nx.tip || nx.tk) h += row('stop:' + nx.id, 'cam', nx.kind === 'must' ? 'Xem trước chỗ chụp' : 'Xem thêm');
+  if (PO.P[nx.id]) h += row('pose:' + nx.id, 'cam', 'Xem trước cách tạo dáng');
+  else if (nx.spot || nx.tip || nx.tk) h += row('stop:' + nx.id, 'cam', nx.kind === 'must' ? 'Xem trước chỗ chụp' : 'Xem thêm');
   var nf = D.fuel.filter(function (f) { return f.cum > w.cum + 300; })[0];
   if (nf) h += linkRow(gmDir(nf.ll), 'fuel', 'Cây xăng phía trước', 'Còn ' + km(nf.cum - w.cum));
   return h + '</div>' + (passed ? '' : '<button class="quiet" data-a="skip:' + nx.id + '">Bỏ qua điểm này</button>') + '</div>';
@@ -205,10 +237,12 @@ function homeAt(D, s, now) {
     h += left > 0 && by > now ? '<p class="mid">Nên đi tiếp lúc ' + hm(by) + '</p>' : '<p class="mid" style="color:var(--now);font-weight:700">Tới giờ đi tiếp rồi</p>';
     h += '<button class="go" data-a="leave">' + ic('next') + 'Đủ 4 xe, đi tiếp</button>' + (nx ? '<p class="k center" style="margin-top:8px">Tiếp theo: ' + esc(nx.name) + '</p>' : '');
   }
+  h += poseCard(s.id);
   if (s.spot) h += '<div class="sec"><h3>' + ic('cam') + (s.kind === 'must' ? 'Chụp ở đâu' : 'Ở đâu') + '</h3><p>' + esc(s.spot) + '</p></div>';
   else h += '<div class="sec"><p>' + esc(s.why) + '</p></div>';
   if (s.tip) h += '<div class="sec"><h3>' + ic('tip') + 'Mẹo</h3><p>' + esc(s.tip) + '</p></div>';
   if (s.warn) h += '<div class="sec bad"><h3>' + ic('alert') + 'Cẩn thận</h3><p>' + esc(s.warn) + '</p></div>';
+  h += trendsHere(s.id);
   if (s.tk) h += '<div style="margin-top:12px">' + linkRow(tkQ(s.tk), 'play', 'Xem video TikTok ở đây') + '</div>';
   return h + '<button class="quiet" data-a="undo:' + s.id + '">Bấm nhầm, chưa tới</button></div>';
 }
@@ -243,12 +277,12 @@ function tlRow(s, nx) {
 function stopSheet(id) {
   var s = STOP[id], p = PH[id], h = photo(id) + (p ? '<p class="credit">Ảnh: ' + esc(p.by) + ', ' + esc(p.lic) + (p.note ? '. ' + esc(p.note) : '') + '</p>' : '');
   h += '<div class="pad"><p class="big">' + esc(s.name) + '</p><p class="mid" style="font-size:18px">' + esc(s.why) + '</p>';
-  h += '<a class="go" ' + ext(dest(s)) + '>' + ic('nav') + 'Chỉ đường</a>';
+  h += '<a class="go" ' + ext(dest(s)) + '>' + ic('nav') + 'Chỉ đường</a>' + poseCard(id);
   if (s.spot) h += '<div class="sec"><h3>' + ic(s.kind === 'must' ? 'cam' : 'pin') + (s.kind === 'must' ? 'Chụp ở đâu' : 'Ở đâu') + '</h3><p>' + esc(s.spot) + '</p></div>';
   if (s.warn) h += '<div class="sec bad"><h3>' + ic('alert') + 'Cẩn thận</h3><p>' + esc(s.warn) + '</p></div>';
   if (s.tip) h += '<div class="sec"><h3>' + ic('tip') + 'Mẹo</h3><p>' + esc(s.tip) + '</p></div>';
   if (s.conf === 'y' && s.kind === 'must') h += strip('gray', 'pin', 'Bản đồ dẫn tới gần đúng chỗ. Tới nơi nhớ nhìn quanh và so với ảnh.');
-  h += '<div style="margin-top:14px">' + (s.tk ? linkRow(tkQ(s.tk), 'play', 'Xem video TikTok', 'Để so với chỗ bạn đứng') : '') + '</div>';
+  h += trendsHere(id) + '<div style="margin-top:14px">' + (s.tk ? linkRow(tkQ(s.tk), 'play', 'Xem video TikTok', 'Để so với chỗ bạn đứng') : '') + '</div>';
   if (s.kind !== 'opt') h += '<button class="quiet" data-a="toggle:' + id + '">' + (done(s) ? 'Bỏ đánh dấu đã tới' : 'Đánh dấu đã tới') + '</button>';
   return h + '</div>';
 }
@@ -260,6 +294,7 @@ function prep() {
   var full = function (a, b) { return a >= b ? 'ok' : ''; };
   h += row('books', 'cal', 'Việc cần đặt trước', 'Xong ' + nb + ' trong ' + T.bookings.length, full(nb, T.bookings.length)) + row('stays', 'bed', 'Chỗ ngủ 3 đêm', ns ? 'Đã ghi ' + ns + ' trong 3' : 'Chưa ghi chỗ nào', full(ns, 3));
   T.prep.forEach(function (g, i) { var n = g.items.filter(function (_, j) { return S.prep[i + '.' + j]; }).length; h += row('prep:' + i, ['bag', 'phone', 'bag', 'moto', 'bag'][i], esc(g.g), 'Xong ' + n + ' trong ' + g.items.length, full(n, g.items.length)); });
+  h += '<h3 class="h">Chụp ảnh, quay video</h3>' + row('shoot', 'cam', 'Cách tạo dáng và trend', Object.keys(PO.P).length + ' nơi, ' + PO.T.length + ' trend');
   h += '<h3 class="h">Nên đọc một lần</h3>' + row('txt:rules', 'moto', 'Luật đi 4 xe') + row('txt:culture', 'home', 'Phong tục ở bản') + row('txt:march', 'hill', 'Tháng 3 ở Hà Giang');
   h += '<h3 class="h">Khác</h3>' + row('date', 'cal', 'Ngày đi', S.day1 ? 'Rời Đà Nẵng ' + dm(addD(dt(S.day1), -1)) + ', về ' + dm(addD(dt(S.day1), 4)) : 'Chưa chọn') + row('about', 'list', 'Nguồn ảnh và bản đồ');
   return h + '</div>';
@@ -281,7 +316,7 @@ function sosSheet() {
 }
 function about() {
   var h = '<div class="pad"><p style="margin-top:0">Vị trí và đường đi: © những người đóng góp OpenStreetMap, tính đường bằng OSRM. Giờ tính theo tốc độ trung bình ' + T.speedKmh + ' km/giờ. Homestay, giá và lịch chợ có thể đã đổi, nhớ hỏi lại trước khi đi.</p><h3 class="h">Ảnh</h3><p class="k" style="font-size:15px">Ảnh đã được cắt và thu nhỏ.</p><ul class="txt" style="font-size:15px">';
-  Object.keys(PH).forEach(function (k) { var p = PH[k]; h += '<li>' + esc(p.alt) + ': <a ' + ext(p.page) + '>' + esc(p.by) + '</a>, ' + (p.licurl ? '<a ' + ext(p.licurl) + '>' + esc(p.lic) + '</a>' : esc(p.lic)) + '</li>'; });
+  Object.keys(PH).map(function (k) { return PH[k]; }).concat(Object.keys(PD).map(function (k) { return PD[k]; })).forEach(function (p) { h += '<li>' + esc(p.alt) + ': <a ' + ext(p.page) + '>' + esc(p.by) + '</a>, ' + (p.licurl ? '<a ' + ext(p.licurl) + '>' + esc(p.lic) + '</a>' : esc(p.lic)) + '</li>'; });
   return h + '</ul><p class="k" style="font-size:15px">Phiên bản ' + esc(T.version) + '</p></div>';
 }
 function dateSheet() { return '<div class="pad"><label class="f" style="margin-top:0">Ngày rời Đà Nẵng<input type="date" id="dd" value="' + (S.day1 ? iso(addD(dt(S.day1), -1)) : '2027-03-04') + '"></label><p class="k" style="margin-top:12px">Nên đi vào thứ 5: như vậy sáng Chủ nhật bạn ở Đồng Văn, đúng ngày chợ phiên.</p><button class="go" data-a="dateok">' + ic('check') + 'Chọn ngày này</button></div>'; }
@@ -365,9 +400,9 @@ function paint() {
   var e = $('#sheet'), c = stack[stack.length - 1]; mapEl = null;
   if (!c) { e.hidden = true; e.innerHTML = ''; document.body.style.overflow = ''; if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); return; }
   e.hidden = false; document.body.style.overflow = 'hidden';
-  e.innerHTML = '<div class="shead"><div class="page"><button data-a="close" aria-label="Quay lại">' + ic('back') + '</button><h2 id="stitle" tabindex="-1">' + esc(c.t) + '</h2></div></div><div class="page">' + c.f() + '</div>'; e.scrollTop = 0; if (c.after) c.after();
+  e.innerHTML = '<div class="shead"><div class="page"><button data-a="close" aria-label="Quay lại">' + ic('back') + '</button><h2 id="stitle" tabindex="-1">' + esc(c.t) + '</h2></div></div><div class="page">' + c.f() + '</div>'; e.scrollTop = c.top || 0; if (c.after) c.after();
 }
-function open(t, f, after) { if (!stack.length) lastFocus = document.activeElement; stack.push({ t: t, f: f, after: after }); history.pushState({ s: stack.length }, ''); paint(); $('#stitle').focus({ preventScroll: true }); }
+function open(t, f, after) { if (!stack.length) lastFocus = document.activeElement; else stack[stack.length - 1].top = $('#sheet').scrollTop; stack.push({ t: t, f: f, after: after }); history.pushState({ s: stack.length }, ''); paint(); $('#stitle').focus({ preventScroll: true }); }
 function close() { if (stack.length) history.back(); }
 addEventListener('popstate', function () { if (stack.length) { stack.pop(); paint(); renderMain(); } });
 window.appBack = function () { if (stack.length) { close(); return true; } if (S.view !== 'home') { go('home'); return true; } return false; };
@@ -385,6 +420,12 @@ var A = {
   skip: function (id) { S.skip[key(STOP[id])] = 1; save(); renderMain(); scrollTo(0, 0); toast('Đã bỏ qua ' + STOP[id].name + '.'); },
   toggle: function (id) { var k2 = key(STOP[id]); if (S.checks[k2]) delete S.checks[k2]; else S.checks[k2] = Date.now(); if (S.at && S.at.id === id) S.at = null; save(); close(); },
   stop: function (id) { open(STOP[id].name, function () { return stopSheet(id); }); },
+  pose: function (id) { open('Tạo dáng: ' + place(id), function () { curPose = id; return '<div id="pbox">' + poseBody() + '</div>'; }); },
+  pm: function (m) { S.pm = m; save(); $('#pbox').innerHTML = poseBody(); },
+  trend: function (id) { open('Trend', function () { return trendSheet(id); }); },
+  shot: function (id) { if (S.tr[id]) delete S.tr[id]; else { S.tr[id] = Date.now(); toast('Đã quay xong một trend!'); } save(); close(); },
+  shoot: function () { open('Tạo dáng và trend', shootBody); },
+  sh: function (i) { S.sh = +i; save(); $('#sheet').lastElementChild.innerHTML = shootBody(); $('#sheet').scrollTop = 0; },
   day: function (i) { selDay = +i; renderMain(); },
   eve: function () { var d = T.days[selDay]; open('Buổi tối', function () { return '<div class="pad"><p class="big">' + esc(d.eveningShort) + '</p><p class="mid" style="font-size:18px">' + esc(d.evening) + '</p></div>'; }); },
   planb: function (i) { var d = T.days[i]; open('Nếu bị trễ', function () { return '<div class="pad"><p class="mid" style="font-size:18px">' + esc(d.planB) + '</p></div>'; }); },
