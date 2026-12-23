@@ -223,76 +223,314 @@ window.POSE_PHOTOS = {
   "page": "https://commons.wikimedia.org/wiki/File:C%E1%BB%99t_c%E1%BB%9D_L%C5%A9ng_C%C3%BA.JPG"
  }
 };
-/* Ảnh người thật để xem dáng (photos/r-*.webp), không chụp ở Hà Giang */
-window.REAL_PHOTOS = {
- "hug": {
-  "alt": "Dáng ôm vai",
-  "by": "Vinícius Costa",
-  "lic": "Unsplash",
-  "licurl": "https://unsplash.com/license",
-  "page": "https://unsplash.com/photos/4reXEdBskNo"
+/* Người thật chụp ở Hà Giang (photos/h-*.webp), ảnh từ Pexels */
+window.HG_PHOTOS = {
+ "km0": {
+  "alt": "Nhóm bạn đứng cạnh cột Km0 Hà Giang",
+  "by": "Hà Nguyễn",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/11858369/"
  },
- "hold": {
-  "alt": "Dáng nắm tay",
-  "by": "Fotógrafo Samuel Cruz",
-  "lic": "Unsplash",
-  "licurl": "https://unsplash.com/license",
-  "page": "https://unsplash.com/photos/qRK-J9qENi8"
+ "ngam": {
+  "alt": "Cặp đôi đứng ngắm núi",
+  "by": "Nguyen Thanh",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/28375243/"
  },
- "open": {
-  "alt": "Dáng dang tay",
-  "by": "Abhishek Tirkey",
-  "lic": "Unsplash",
-  "licurl": "https://unsplash.com/license",
-  "page": "https://unsplash.com/photos/otCTfgTyMzs"
+ "om": {
+  "alt": "Cặp đôi ôm nhau nhìn xuống thung lũng",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/29704361/"
  },
- "sit": {
-  "alt": "Dáng ngồi một mình",
-  "by": "Charles DeLoye",
-  "lic": "Unsplash",
-  "licurl": "https://unsplash.com/license",
-  "page": "https://unsplash.com/photos/KcPOIFaQDzo"
+ "nhin": {
+  "alt": "Cô gái ngửa mặt nhìn trời",
+  "by": "Lylah To",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/27637269/"
  },
- "sit2": {
-  "alt": "Dáng ngồi cạnh nhau",
-  "by": "sara russo",
-  "lic": "Unsplash",
-  "licurl": "https://unsplash.com/license",
-  "page": "https://unsplash.com/photos/1y0W8irmJHs"
+ "thong1": {
+  "alt": "Cặp đôi nắm tay đi trong rừng thông",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/29704360/"
  },
- "up": {
-  "alt": "Dáng nhóm giơ tay",
-  "by": "leo_visions_",
-  "lic": "Unsplash",
-  "licurl": "https://unsplash.com/license",
-  "page": "https://unsplash.com/photos/3MsXe_ZlcCA"
+ "thong2": {
+  "alt": "Cặp đôi xoay vòng trong rừng thông",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/29863303/"
  },
- "up4": {
-  "alt": "Dáng nhóm trên đá",
-  "by": "Vitaly Gariev",
-  "lic": "Unsplash",
-  "licurl": "https://unsplash.com/license",
-  "page": "https://unsplash.com/photos/xeP6NQYIG-E"
+ "cua": {
+  "alt": "Cặp đôi ngồi ngắm khúc cua lúc chập tối",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/29704362/"
  },
- "hat": {
-  "alt": "Dáng đội mũ",
-  "by": "sayan Nath",
-  "lic": "Unsplash",
-  "licurl": "https://unsplash.com/license",
-  "page": "https://unsplash.com/photos/zB4_Ar7qBkE"
+ "nha1": {
+  "alt": "Cặp đôi ôm nhau trước nhà trình tường",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/29863307/"
  },
- "walk": {
-  "alt": "Dáng đi trong rừng",
-  "by": "Samuel Sternberg",
-  "lic": "Unsplash",
-  "licurl": "https://unsplash.com/license",
-  "page": "https://unsplash.com/photos/RIyuf5JemFw"
+ "nha2": {
+  "alt": "Cặp đôi sau bụi hoa trước nhà cổ",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/29704358/"
  },
- "back": {
-  "alt": "Dáng ngồi tựa lưng",
-  "by": "Pedro Andrade",
-  "lic": "Unsplash",
-  "licurl": "https://unsplash.com/license",
-  "page": "https://unsplash.com/photos/z9IjOLi_xco"
+ "tron": {
+  "alt": "Cô gái bên khung tròn và hoa đào",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/31230783/"
+ },
+ "dao": {
+  "alt": "Cô gái dưới gốc đào",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/31230777/"
+ },
+ "cai": {
+  "alt": "Cô gái trong ruộng cải vàng",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/31230779/"
+ },
+ "kmmot": {
+  "alt": "Một người đứng cạnh cột đá Km0",
+  "by": "Hien",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/30736461/"
+ },
+ "namnhin": {
+  "alt": "Một người đứng ngắm thung lũng",
+  "by": "Hòa Lê Đình",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/30220743/"
+ },
+ "docxa": {
+  "alt": "Con dốc ngoằn ngoèo giữa núi xanh",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/2922646/"
+ },
+ "ngoida": {
+  "alt": "Một người ngồi trên tảng đá trước dãy núi",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/5536307/"
+ },
+ "thunglung": {
+  "alt": "Thung lũng có con đường và ruộng",
+  "by": "Đạt Nguyễn",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/20563505/"
+ },
+ "nuinhon": {
+  "alt": "Con đường dưới ngọn núi nhọn",
+  "by": "TUAN PHAN",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/34574527/"
+ },
+ "cuas": {
+  "alt": "Khúc cua chữ S lúc chiều",
+  "by": "maxed. RAW",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/28072114/"
+ },
+ "langda": {
+  "alt": "Lối đi bên tường đá và nhà ngói",
+  "by": "Lucas Tran",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/27219998/"
+ },
+ "dochai": {
+  "alt": "Đường đèo uốn chữ S dưới núi",
+  "by": "QUI NGUYEN",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/35792509/"
+ },
+ "hoaxuan": {
+  "alt": "Một người giữa ruộng hoa vàng và hoa đào",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/31915310/"
+ },
+ "hiennha": {
+  "alt": "Một người ngồi ghế trước tường đất vàng",
+  "by": "Braven Nguyen",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/20734408/"
+ },
+ "ngoidao": {
+  "alt": "Một người ngồi dưới cây đào trong sương",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/31658773/"
+ },
+ "cailung": {
+  "alt": "Một người đứng giữa hoa cải vàng",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/31230785/"
+ },
+ "daomai": {
+  "alt": "Cành đào trước mái ngói",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/20782509/"
+ },
+ "coto": {
+  "alt": "Lá cờ trên cột cờ Lũng Cú",
+  "by": "Du Tử Mộng",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/30311294/"
+ },
+ "langco": {
+  "alt": "Nhà tường đất, phía sau là cột cờ",
+  "by": "Duc Nguyen",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/27253067/"
+ },
+ "giotay": {
+  "alt": "Một người giơ tay đón nắng trên núi",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/3126054/"
+ },
+ "maynui": {
+  "alt": "Mây trên những đỉnh núi ở Đồng Văn",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/38570420/"
+ },
+ "bangden": {
+  "alt": "Hai người đi dưới bảng đèn phố cổ Đồng Văn",
+  "by": "An Tran",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/20557941/"
+ },
+ "sanpho": {
+  "alt": "Quảng trường và dãy nhà cổ Đồng Văn",
+  "by": "Vietnam Hidden Light",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/36606046/"
+ },
+ "congcho": {
+  "alt": "Cổng vào chợ cổ Đồng Văn có đèn lồng",
+  "by": "Nguyen Khuong",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/31621608/"
+ },
+ "nhomnho": {
+  "alt": "Nhóm bạn trên cao, phía sau là dòng sông",
+  "by": "Vietnam Hidden Light",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/34911737/"
+ },
+ "xedo": {
+  "alt": "Xe máy đỏ dựng trên bờ đá nhìn xuống sông",
+  "by": "QUI NGUYEN",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/35792514/"
+ },
+ "duongdeo": {
+  "alt": "Đường đèo Mã Pí Lèng",
+  "by": "TUAN PHAN",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/34481197/"
+ },
+ "hemnuoc": {
+  "alt": "Sông Nho Quế giữa hai vách núi",
+  "by": "Hoàng Hà",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/31334165/"
+ },
+ "thuyennho": {
+  "alt": "Con thuyền nhỏ dưới hẻm Tu Sản",
+  "by": "Đức Trung Đào",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/22028924/"
+ },
+ "hoagao": {
+  "alt": "Cây hoa gạo đỏ ở Mèo Vạc",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/39640886/"
+ },
+ "nuichop": {
+  "alt": "Những đỉnh núi nhọn và con đường",
+  "by": "QUI NGUYEN",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/35792511/"
+ },
+ "chieuthung": {
+  "alt": "Con đường trong thung lũng lúc chiều",
+  "by": "Đức Trung Đào",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/22028910/"
+ },
+ "nhasan": {
+  "alt": "Nhà sàn bên ruộng lúa",
+  "by": "Pavithra Selvam",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/16020351/"
+ },
+ "bosong": {
+  "alt": "Một người ngồi trên cỏ nhìn xuống sông",
+  "by": "Q. Hưng Phạm",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/20782649/"
+ },
+ "suoi": {
+  "alt": "Suối chảy qua đá",
+  "by": "Son Hoa Nguyen",
+  "lic": "Pexels",
+  "licurl": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/34199551/"
  }
 };

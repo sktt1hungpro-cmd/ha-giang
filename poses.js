@@ -140,20 +140,751 @@ var POSES = {
     doan: { x: BOAT, f: row('mSitUp', 'gSitUp', [118, 164, 210, 256], 418, .95).concat(row('gSitUp', 'mSitUp', [92, 154, 220, 282], 464, 1.15)), tag: [[56, 420, 1], [187, 330, 2], [330, 60, 3]], lab: [[176, 45, 'Lấy hai vách núi']], s: ['Mặc áo phao, ngồi thành hai hàng', 'Cùng giơ tay lên, không ai đứng dậy', 'Nhờ chú lái thuyền chụp giúp'] } } }
 };
 
-/* ---------- ẢNH NGƯỜI THẬT cho từng dáng (photos/r-*.webp): [cặp đôi, một mình, cả đoàn], - là chưa có ---------- */
-var REAL = {"km0": ["hold", "hat", "up"], "bacsum": ["hug", "open", "sit2"], "congtroi": ["hold", "sit", "up"], "nuidoi": ["-", "hat", "up4"], "rungthong": ["walk", "-", "-"], "thamma": ["hold", "open", "up"], "pao": ["walk", "hat", "-"], "lungcu": ["-", "-", "up"], "lolo": ["sit2", "open", "up"], "dongvan": ["back", "-", "up4"], "mapileng": ["hug", "-", "up"], "tusan": ["sit2", "sit", "-"]};
-/* ---------- VIDEO MẪU ở từng nơi: link thẳng tới video TikTok, đã mở kiểm tra ngày 22/12/2026 ---------- */
-var VID = {
- "km0": "dtvlogreal/video/7533896915931450640",
- "nuidoi": "aloduongtravel/video/7551046055131925767",
- "rungthong": "q_ttourism/video/7530122705660579080",
- "thamma": "samnguyenphoto/video/7474908544156880183",
- "vuameo": "ditronkhong/video/7483463777493601544",
- "lungcu": "nami.trip/video/7572918112048205063",
- "lolo": "sales.nextgen/video/7598382628550544647",
- "dongvan": "hongthiephagiang/video/7450704698484493589",
- "mapileng": "samnguyenphoto/video/7485670248121650437",
- "tusan": "leechieee/video/7338063886261767445"
+/* ---------- NGƯỜI THẬT Ở HÀ GIANG, theo từng nơi ----------
+   img: ảnh lưu trong máy (photos/h-*.webp, Pexels) · vid: video TikTok, xem được khi có mạng. Đã mở kiểm tra 23/12/2026.
+   k: minh (một mình), doi, nhom, canh (không có người) · s: 3 bước, viết theo đúng dáng người trong ảnh hoặc video. */
+var SAMPLES = {
+ "km0": [
+  {
+   "img": "km0",
+   "h": 260,
+   "t": "Nhóm bạn",
+   "s": [
+    "Đứng hai bên cột đỏ trắng, để lộ chữ Hà Giang",
+    "Đứng sát nhau, nhìn thẳng vào máy",
+    "Người chụp đứng chính diện, cách 5 bước"
+   ],
+   "n": "",
+   "k": "nhom"
+  },
+  {
+   "vid": "dtvlogreal/video/7533896915931450640",
+   "t": "Với xe máy",
+   "s": [
+    "Dựng xe máy sát cột Km0",
+    "Đứng giữa xe và cột, một tay đặt lên xe",
+    "Người chụp lùi xa, lấy cả hàng cây phía trên"
+   ],
+   "n": "",
+   "k": "minh"
+  },
+  {
+   "img": "kmmot",
+   "h": 469,
+   "t": "Cột đá",
+   "s": [
+    "Đứng sát bên cột đá có quả cầu",
+    "Dựa nhẹ vai vào cột, nhìn vào máy",
+    "Người chụp ngồi thấp, lấy trọn quả cầu"
+   ],
+   "n": "",
+   "k": "minh"
+  }
+ ],
+ "bacsum": [
+  {
+   "img": "ngam",
+   "h": 469,
+   "t": "Cặp đôi",
+   "s": [
+    "Đứng cạnh nhau, quay lưng lại máy",
+    "Thả lỏng tay, cùng nhìn ra xa",
+    "Người chụp lùi xa, để trời chiếm nửa trên"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "doi"
+  },
+  {
+   "img": "namnhin",
+   "h": 252,
+   "t": "Ngắm núi",
+   "s": [
+    "Quay lưng lại máy, hai tay để trong túi áo",
+    "Hơi nghiêng đầu nhìn xuống thung lũng",
+    "Lấy từ đầu gối trở lên, người đứng giữa"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "minh"
+  },
+  {
+   "img": "docxa",
+   "h": 250,
+   "t": "Con dốc",
+   "s": [
+    "Đứng chỗ cao, nhìn xuống con dốc",
+    "Để con dốc nằm giữa ảnh",
+    "Chừa một phần ba phía trên cho trời"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "canh"
+  }
+ ],
+ "congtroi": [
+  {
+   "vid": "nextgen.travel/video/7583141785728437525",
+   "t": "Nhóm bốn",
+   "s": [
+    "Bốn bạn đứng sát nhau trước lan can",
+    "Giơ tay chào hoặc chống hông, cười tươi",
+    "Lấy cả lá cờ và khúc cua ở phía sau"
+   ],
+   "n": "Video quay ở một điểm ngắm đèo tại Hà Giang.",
+   "k": "nhom"
+  },
+  {
+   "img": "om",
+   "h": 469,
+   "t": "Cặp đôi",
+   "s": [
+    "Đứng sát nhau, quay lưng lại máy",
+    "Quay mặt vào nhau, choàng tay sau lưng",
+    "Người chụp đứng gần, để cảnh phía sau mờ đi"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "doi"
+  },
+  {
+   "img": "nhin",
+   "h": 469,
+   "t": "Một mình",
+   "s": [
+    "Đứng nghiêng người, một chân bước trước",
+    "Ngửa mặt nhìn trời, tay thả lỏng",
+    "Người chụp ngồi thấp, để trời thật rộng"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "minh"
+  },
+  {
+   "img": "ngoida",
+   "h": 218,
+   "t": "Ngồi đá",
+   "s": [
+    "Ngồi trên tảng đá thấp, xa mép vực",
+    "Co một chân, mặt nhìn ra núi",
+    "Người chụp lùi thật xa, để người nhỏ, núi to"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "minh"
+  },
+  {
+   "img": "thunglung",
+   "h": 250,
+   "t": "Thung lũng",
+   "s": [
+    "Đứng trên cao, nhìn dọc theo con đường",
+    "Để con đường chạy chéo trong ảnh",
+    "Đợi mây bớt che nắng rồi hãy chụp"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "canh"
+  }
+ ],
+ "nuidoi": [
+  {
+   "vid": "aloduongtravel/video/7551046055131925767",
+   "t": "Góc đứng",
+   "s": [
+    "Tìm chỗ ngắm cao như trong video",
+    "Lấy đủ hai quả đồi, ruộng và làng",
+    "Người đứng lệch một bên, đừng che đồi"
+   ],
+   "n": "",
+   "k": "canh"
+  }
+ ],
+ "rungthong": [
+  {
+   "img": "thong1",
+   "h": 469,
+   "t": "Đi dạo",
+   "s": [
+    "Nắm tay đi vào giữa hàng thông",
+    "Một người chỉ tay về phía trước",
+    "Chụp từ sau lưng, xa 10 bước, lúc nắng xiên"
+   ],
+   "n": "Rừng thông ở Hà Giang, tác giả không ghi rõ chỗ nào.",
+   "k": "doi"
+  },
+  {
+   "img": "thong2",
+   "h": 372,
+   "t": "Xoay vòng",
+   "s": [
+    "Đứng đối diện, giơ tay cho người kia xoay một vòng",
+    "Đứng xa máy để thấy thân cây cao vút",
+    "Bấm chụp liên tục trong lúc đang xoay"
+   ],
+   "n": "Rừng thông ở Hà Giang, tác giả không ghi rõ chỗ nào.",
+   "k": "doi"
+  }
+ ],
+ "thamma": [
+  {
+   "vid": "samnguyenphoto/video/7474908544156880183",
+   "t": "Một mình",
+   "s": [
+    "Ngồi trên tảng đá trong bãi ngắm, một chân duỗi ra trước",
+    "Chống tay lên cằm, nhìn nghiêng ra xa",
+    "Lấy khúc cua chữ S ở phía sau"
+   ],
+   "n": "",
+   "k": "minh"
+  },
+  {
+   "img": "cua",
+   "h": 250,
+   "t": "Cặp đôi",
+   "s": [
+    "Ngồi ở quán nhìn xuống khúc cua",
+    "Tựa vào nhau, quay lưng lại máy",
+    "Giữ máy thật yên, đợi xe chạy qua"
+   ],
+   "n": "Ảnh này chụp lúc chập tối. Đoàn tới buổi sáng nên sẽ sáng hơn và không có vệt đèn xe.",
+   "k": "doi"
+  },
+  {
+   "img": "cuas",
+   "h": 469,
+   "t": "Khúc cua",
+   "s": [
+    "Đứng ở bãi ngắm phía trên dốc",
+    "Quay dọc máy, lấy đủ các khúc cua",
+    "Đợi có xe chạy lên rồi bấm"
+   ],
+   "n": "Khúc cua trong ảnh giống Dốc Thẩm Mã, tác giả chỉ ghi là Hà Giang.",
+   "k": "canh"
+  }
+ ],
+ "pao": [
+  {
+   "img": "nha1",
+   "h": 372,
+   "t": "Ôm nhau",
+   "s": [
+    "Đứng trước nhà trình tường, dưới cành hoa",
+    "Ôm nhau, người nữ co nhẹ một chân",
+    "Người chụp đứng xa, để cành hoa gần ống kính"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "doi"
+  },
+  {
+   "img": "nha2",
+   "h": 469,
+   "t": "Sau bụi hoa",
+   "s": [
+    "Đứng sau bụi hoa, trước mái ngói",
+    "Ôm nhau hoặc tựa trán vào nhau",
+    "Người chụp ngồi thấp, chạm vào mặt người trên màn hình"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "doi"
+  },
+  {
+   "img": "hoaxuan",
+   "h": 371,
+   "t": "Giữa hoa",
+   "s": [
+    "Đứng ở lối đi, để hoa che ngang ngực",
+    "Hai tay để trước ngực, nhìn vào máy",
+    "Người chụp ngồi thấp, để hoa gần ống kính"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào. Tháng 3 hoa còn hay không tùy năm.",
+   "k": "minh"
+  },
+  {
+   "img": "hiennha",
+   "h": 469,
+   "t": "Ngồi hiên",
+   "s": [
+    "Ngồi mép ghế trước tường đất vàng",
+    "Hai tay đan vào nhau, mắt nhìn sang bên",
+    "Chụp qua cành cây cho có lớp phía trước"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "minh"
+  }
+ ],
+ "laoxa": [
+  {
+   "img": "dao",
+   "h": 469,
+   "t": "Dưới gốc đào",
+   "s": [
+    "Đứng dưới gốc đào, đừng vịn cành",
+    "Ngước nhìn hoa, một tay để trước ngực",
+    "Người chụp đứng xa, lấy trọn tán cây"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "minh"
+  },
+  {
+   "img": "cai",
+   "h": 250,
+   "t": "Ruộng cải",
+   "s": [
+    "Đi theo lối có sẵn, không giẫm vào ruộng",
+    "Quay lưng lại máy, đưa tay vén tóc",
+    "Chụp lúc sáng sớm còn sương"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "minh"
+  },
+  {
+   "img": "ngoidao",
+   "h": 376,
+   "t": "Ngồi dưới đào",
+   "s": [
+    "Ngồi trên bờ đá thấp dưới gốc đào",
+    "Hai tay đặt lên gối, nhìn vào máy",
+    "Người chụp lùi xa, lấy trọn cây"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "minh"
+  },
+  {
+   "img": "cailung",
+   "h": 250,
+   "t": "Giữa hoa cải",
+   "s": [
+    "Đứng ở lối có sẵn, để hoa ngang ngực",
+    "Ngửa nhẹ mặt, nhắm mắt hứng nắng",
+    "Lấy cả cành đào phía sau"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "minh"
+  },
+  {
+   "img": "daomai",
+   "h": 373,
+   "t": "Đào và mái ngói",
+   "s": [
+    "Đứng dưới hiên nhà nhìn lên",
+    "Để mái ngói tối làm khung",
+    "Chạm vào hoa trên màn hình cho rõ"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "canh"
+  }
+ ],
+ "vuameo": [
+  {
+   "vid": "ditronkhong/video/7483463777493601544",
+   "t": "Một mình",
+   "s": [
+    "Ngồi ở bậc thềm, một chân co một chân duỗi",
+    "Một tay vịn cột gỗ, ngước nhìn lên",
+    "Người chụp đứng giữa sân, lấy cả hai tầng nhà"
+   ],
+   "n": "",
+   "k": "minh"
+  }
+ ],
+ "lungcu": [
+  {
+   "vid": "nami.trip/video/7572918112048205063",
+   "t": "Dưới lá cờ",
+   "s": [
+    "Đứng dưới chân cột cờ, cùng ngước nhìn lên máy",
+    "Dùng gậy dài, bật góc rộng nhất",
+    "Lấy trọn lá cờ ở phía trên"
+   ],
+   "n": "Trên đỉnh thường rất đông, giữ chắc gậy và điện thoại.",
+   "k": "nhom"
+  },
+  {
+   "img": "coto",
+   "h": 469,
+   "t": "Lá cờ",
+   "s": [
+    "Đứng ở sân dưới chân cột cờ",
+    "Quay dọc máy, ngửa lên",
+    "Bấm liên tục, chọn lúc cờ bay căng"
+   ],
+   "n": "",
+   "k": "canh"
+  }
+ ],
+ "lolo": [
+  {
+   "vid": "sales.nextgen/video/7598382628550544647",
+   "t": "Tường đá",
+   "s": [
+    "Đứng trước tường đá, bên gốc đào",
+    "Chân trước chân sau, một tay thả lỏng",
+    "Lấy cả mái nhà ở phía sau"
+   ],
+   "n": "",
+   "k": "minh"
+  },
+  {
+   "vid": "ngthugiang.02/video/7467554718093511944",
+   "t": "Cửa sổ tròn",
+   "s": [
+    "Ngồi tựa bên cửa sổ tròn, nhìn ra ngoài",
+    "Cầm ly nước hoặc quyển sách",
+    "Chạm vào cảnh ngoài cửa trên màn hình cho vừa sáng"
+   ],
+   "n": "Cửa sổ nằm trong homestay: hỏi chủ nhà trước khi vào chụp.",
+   "k": "minh"
+  },
+  {
+   "img": "tron",
+   "h": 469,
+   "t": "Khung tròn",
+   "s": [
+    "Đứng sau khung tròn, quay nghiêng mặt",
+    "Ngước nhìn cành hoa",
+    "Người chụp lùi lại, lấy trọn khung tròn"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "minh"
+  },
+  {
+   "img": "langco",
+   "h": 469,
+   "t": "Nhà và cột cờ",
+   "s": [
+    "Tìm nhà tường đất thấy cột cờ phía sau",
+    "Quay dọc máy: nhà ở dưới, cờ ở trên",
+    "Có người ở nhà thì xin phép trước"
+   ],
+   "n": "",
+   "k": "canh"
+  }
+ ],
+ "dongvan": [
+  {
+   "vid": "cafephocodongvanhagiang/video/7573242861332843794",
+   "t": "Quán phố cổ",
+   "s": [
+    "Tới quán cà phê trong phố cổ",
+    "Đứng cùng hàng, làm theo động tác",
+    "Quay từ xa, lấy cả ban công treo bắp"
+   ],
+   "n": "",
+   "k": "nhom"
+  },
+  {
+   "vid": "hongthiephagiang/video/7450704698484493589",
+   "t": "Lửa trại",
+   "s": [
+    "Vào vòng nhảy quanh lửa trại, khoảng 19h30",
+    "Bắt chước động tác của người dẫn nhảy",
+    "Nhờ một bạn đứng ngoài quay, giơ máy cao"
+   ],
+   "n": "",
+   "k": "nhom"
+  },
+  {
+   "img": "bangden",
+   "h": 253,
+   "t": "Bảng đèn",
+   "s": [
+    "Chụp buổi tối, khi bảng đèn đã sáng",
+    "Hai bạn đi bộ vào trong, quay lưng lại máy",
+    "Đứng trên lề, coi chừng xe"
+   ],
+   "n": "",
+   "k": "doi"
+  },
+  {
+   "img": "sanpho",
+   "h": 281,
+   "t": "Nhà cổ",
+   "s": [
+    "Đứng bên kia sân, chụp thẳng mặt nhà",
+    "Giữ mái ngói nằm ngang",
+    "Chụp buổi sáng cho vắng người"
+   ],
+   "n": "",
+   "k": "canh"
+  }
+ ],
+ "mapileng": [
+  {
+   "vid": "samnguyenphoto/video/7485670248121650437",
+   "t": "Với lá cờ",
+   "s": [
+    "Đứng ở góc lan can, một tay vịn cán cờ",
+    "Nghiêng mặt, nhìn ra xa",
+    "Người chụp ngồi thấp, lấy trọn lá cờ"
+   ],
+   "n": "",
+   "k": "minh"
+  },
+  {
+   "img": "nhomnho",
+   "h": 281,
+   "t": "Cả nhóm",
+   "s": [
+    "Hàng trước ngồi, hàng sau đứng",
+    "Cả nhóm lùi vào trong, xa mép vực",
+    "Người chụp đứng cao hơn, lấy cả dòng sông"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "nhom"
+  },
+  {
+   "vid": "samnguyenphoto/video/7123498654186458394",
+   "t": "Với dòng sông",
+   "s": [
+    "Đứng chỗ thấy dòng sông nằm giữa hai vách núi",
+    "Để người lệch một bên, đừng che sông",
+    "Xem video rồi chọn dáng bạn thích"
+   ],
+   "n": "Video này có 154 nghìn lượt thích.",
+   "k": "canh"
+  },
+  {
+   "img": "xedo",
+   "h": 469,
+   "t": "Xe máy",
+   "s": [
+    "Dựng xe ở chỗ rộng, sát vách trong",
+    "Chụp thấp ngang tầm đèn xe",
+    "Để dòng sông nằm phía trên yên xe"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "canh"
+  },
+  {
+   "img": "duongdeo",
+   "h": 250,
+   "t": "Đường đèo",
+   "s": [
+    "Đứng trong lề, không ra giữa đường",
+    "Lấy hàng cọc đỏ trắng dẫn vào ảnh",
+    "Đợi một xe chạy tới rồi bấm"
+   ],
+   "n": "",
+   "k": "canh"
+  }
+ ],
+ "tusan": [
+  {
+   "vid": "khamphahagiang.68/video/7694888473106468117",
+   "t": "Cặp đôi",
+   "s": [
+    "Hai người ở mũi thuyền, quay lưng lại máy",
+    "Tựa vào nhau, nhìn về phía hẻm núi",
+    "Người quay ngồi giữa thuyền, lấy hai vách núi"
+   ],
+   "n": "Trong video có người đứng, nhưng thuyền lắc: hãy ngồi và mặc áo phao.",
+   "k": "doi"
+  },
+  {
+   "vid": "leechieee/video/7338063886261767445",
+   "t": "Một mình",
+   "s": [
+    "Mặc đồ trắng hoặc đỏ cho nổi trên nước xanh",
+    "Ngồi nghiêng ở mũi thuyền, một tay đưa ra",
+    "Để người lệch một bên, chừa hẻm núi"
+   ],
+   "n": "Luôn mặc áo phao khi thuyền chạy.",
+   "k": "minh"
+  },
+  {
+   "img": "hemnuoc",
+   "h": 469,
+   "t": "Hẻm núi",
+   "s": [
+    "Ngồi ở mũi thuyền, quay dọc máy",
+    "Để khe núi nằm đúng giữa ảnh",
+    "Lấy một phần ba dưới là mặt nước"
+   ],
+   "n": "",
+   "k": "canh"
+  },
+  {
+   "img": "thuyennho",
+   "h": 250,
+   "t": "Thuyền nhỏ",
+   "s": [
+    "Đợi thuyền khác đi vào chỗ sáng",
+    "Để thuyền thật nhỏ, vách núi thật to",
+    "Giữ máy ngang với mặt nước"
+   ],
+   "n": "",
+   "k": "canh"
+  }
+ ],
+ "meovac": [
+  {
+   "vid": "caothuhue01/video/7706167022559808789",
+   "t": "Hai bạn",
+   "s": [
+    "Hai bạn đi từ hai phía lại gần nhau",
+    "Quấn khăn thổ cẩm, vừa đi vừa cười",
+    "Lấy cả cổng hình cây khèn ở phía trên"
+   ],
+   "n": "Đường làng ở Mèo Vạc: hỏi người dân chỗ có cổng khèn.",
+   "k": "doi"
+  },
+  {
+   "img": "hoagao",
+   "h": 469,
+   "t": "Hoa gạo",
+   "s": [
+    "Thấy cây hoa đỏ thì tìm chỗ rộng dừng lại",
+    "Quay dọc máy, lấy trọn tán cây",
+    "Lấy cả mái nhà ở dưới gốc"
+   ],
+   "n": "Ảnh chụp ở Mèo Vạc. Hoa gạo thường nở khoảng tháng 3.",
+   "k": "canh"
+  }
+ ],
+ "yenminh": [
+  {
+   "img": "nuinhon",
+   "h": 250,
+   "t": "Núi nhọn",
+   "s": [
+    "Tấp xe vào chỗ rộng rồi mới chụp",
+    "Để ngọn núi nhọn ở giữa ảnh",
+    "Lấy cả con đường uốn dưới chân núi"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "canh"
+  }
+ ],
+ "phocao": [
+  {
+   "img": "langda",
+   "h": 250,
+   "t": "Lối đá",
+   "s": [
+    "Đứng giữa lối đi, máy ngang ngực",
+    "Để tường đá dẫn vào trong ảnh",
+    "Muốn có người thì cho đi giữa lối"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "canh"
+  }
+ ],
+ "chinkhoanh": [
+  {
+   "img": "dochai",
+   "h": 469,
+   "t": "Đường đèo",
+   "s": [
+    "Dừng ở chỗ rộng, không dừng trong cua",
+    "Quay dọc máy, lấy cả đỉnh núi",
+    "Chụp lúc nắng xiên cho đường nổi lên"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "canh"
+  }
+ ],
+ "dongcao": [
+  {
+   "img": "giotay",
+   "h": 235,
+   "t": "Đón nắng",
+   "s": [
+    "Đứng nghiêng người, giơ một tay lên trời",
+    "Mắt nhìn theo bàn tay",
+    "Chụp lúc nắng thấp, nắng chiếu từ bên hông"
+   ],
+   "n": "Ảnh chụp ở Đồng Văn, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "minh"
+  },
+  {
+   "img": "maynui",
+   "h": 218,
+   "t": "Biển mây",
+   "s": [
+    "Lên sớm, mây thường tan khi nắng lên",
+    "Để đỉnh núi tối ở dưới làm khung",
+    "Chừa nửa trên cho mây và trời"
+   ],
+   "n": "Ảnh chụp ở Đồng Văn, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "canh"
+  }
+ ],
+ "cho": [
+  {
+   "img": "congcho",
+   "h": 250,
+   "t": "Cổng chợ",
+   "s": [
+    "Đứng trong cổng, nhìn ra ngoài",
+    "Để vòm cổng và đèn lồng làm khung",
+    "Chạm vào núi trên màn hình cho vừa sáng"
+   ],
+   "n": "",
+   "k": "canh"
+  }
+ ],
+ "mauduc": [
+  {
+   "img": "nuichop",
+   "h": 469,
+   "t": "Núi chóp",
+   "s": [
+    "Dừng ở chỗ cao, quay dọc máy",
+    "Để đỉnh núi cao nhất ở phía trên",
+    "Lấy cả con đường nhỏ dưới thung lũng"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "canh"
+  }
+ ],
+ "duongthuong": [
+  {
+   "img": "chieuthung",
+   "h": 469,
+   "t": "Nắng chiều",
+   "s": [
+    "Chụp khi nắng đã xiên",
+    "Để con đường dẫn từ dưới lên",
+    "Chừa nửa trên cho trời"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "canh"
+  }
+ ],
+ "dugia": [
+  {
+   "img": "bosong",
+   "h": 375,
+   "t": "Ngồi bờ cỏ",
+   "s": [
+    "Ngồi trên cỏ, quay lưng nửa người",
+    "Mắt nhìn ra sông",
+    "Để người ở góc trái, còn lại là cảnh"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "minh"
+  },
+  {
+   "img": "nhasan",
+   "h": 469,
+   "t": "Nhà sàn",
+   "s": [
+    "Đứng ở lối nhỏ bên bờ ruộng",
+    "Để lối đi cong dẫn vào nhà",
+    "Chụp sáng sớm khi núi còn mây"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào. Ảnh chụp mùa lúa chín, tháng 3 ruộng sẽ khác.",
+   "k": "canh"
+  }
+ ],
+ "thac": [
+  {
+   "img": "suoi",
+   "h": 469,
+   "t": "Suối đá",
+   "s": [
+    "Đứng trên bờ khô, đá ướt rất trơn",
+    "Cúi thấp máy gần mặt nước",
+    "Lấy dòng nước chạy từ trên xuống"
+   ],
+   "n": "Ảnh chụp ở Hà Giang, tác giả không ghi rõ đúng chỗ nào.",
+   "k": "canh"
+  }
+ ]
 };
 
 /* ---------- TREND ---------- v: lượt xem của chính video mẫu, ngày 22/12/2026 · vid: link thẳng, đã mở kiểm tra */
@@ -162,19 +893,18 @@ var ROUND = '<path fill-rule="evenodd" d="M0 0H375V469H0ZM187 52A150 150 0 1 0 1
 var SPLITX = '<path d="M0 234H375" stroke="#fff" stroke-width="5"/>';
 var CHAIN = [[288, 262, .3, 'm'], [276, 280, .4, 'g'], [262, 300, .52, 'm'], [246, 324, .66, 'g'], [226, 352, .82, 'm'], [200, 384, 1.02, 'g'], [164, 420, 1.26, 'm'], [112, 462, 1.6, 'g']];
 var TRENDS = [
-  { id: 'namtay', t: 'Nắm tay nhau dắt đi', at: ['pao', 'lolo'], w: 'Cả đoàn 8 người', v: '4,2 triệu', vid: 'doynhu00/video/7527146343433800978', img: 'pao', c: { f: CHAIN.map(function (a) { return [a[3] + 'Walk', a[0], a[1], a[2]]; }), tag: [[60, 330, 1], [252, 372, 2], [330, 200, 3]] }, s: ['Cả đoàn đứng thành hàng, nối đuôi nhau', 'Người trước nắm tay kéo người sau đi qua máy', 'Tới nơi khác làm lại y như vậy rồi ghép liền'], n: 'Quay ở lối đi bộ trong làng, không quay dưới lòng đường.' },
+  { id: 'namtay', far: 1, t: 'Nắm tay nhau dắt đi', at: ['pao', 'lolo'], w: 'Cả đoàn 8 người', v: '4,2 triệu', vid: 'doynhu00/video/7527146343433800978', img: 'pao', c: { f: CHAIN.map(function (a) { return [a[3] + 'Walk', a[0], a[1], a[2]]; }), tag: [[60, 330, 1], [252, 372, 2], [330, 200, 3]] }, s: ['Cả đoàn đứng thành hàng, nối đuôi nhau', 'Người trước nắm tay kéo người sau đi qua máy', 'Tới nơi khác làm lại y như vậy rồi ghép liền'], n: 'Quay ở lối đi bộ trong làng, không quay dưới lòng đường.' },
   { id: 'doc90', t: 'Con dốc dựng đứng', at: ['mapileng'], w: 'Cả đoàn', v: '3,2 triệu', vid: 'bantin1phut_bymas/video/7620296942169492744', img: 'mapileng', hero: 1, c: { x: PHONE, tag: [[318, 96, 1], [205, 262, 2], [205, 392, 3]], lab: [[186, 40, 'Nghiêng máy']] }, s: ['Đứng ở điểm ngắm trên cao, nhìn xuống đường đèo', 'Phóng to 3 lần, nghiêng máy cho đường chạy thẳng đứng', 'Bấm quay, đợi xe của đoàn chạy vào khung'], n: 'Người quay đứng trong điểm ngắm có lan can, không đứng dưới lòng đường.' },
-  { id: 'nhay', t: 'Nhảy lên là đổi cảnh', at: ['dongvan', 'congtroi'], w: 'Cả đoàn', v: '1,3 triệu', vid: 'deynininiii/video/7557705592605838600', img: 'dongvan', c: { f: row('mJump', 'gJump', X8, 462, .92), tag: [[96, 344, 1], [234, 344, 2], [330, 232, 3]], lab: [[190, 217, 'Đổi cảnh ở đây']] }, s: ['Đứng hàng ngang, đếm đến 3 rồi cùng nhảy', 'Tới nơi khác đứng đúng chỗ cũ, nhảy lại', 'Cắt lúc đang ở trên không rồi ghép hai cảnh'], n: 'Nhảy trên nền phẳng, xa mép dốc.' },
-  { id: 'cuatron', t: 'Ngồi bên khung cửa tròn', at: ['lolo'], w: 'Một mình, cặp đôi', v: '1,1 triệu', vid: 'ngthugiang.02/video/7467554718093511944', img: 'lolo', c: { x: ROUND, f: [['gSitL', 236, 424, 1.75]], tag: [[290, 352, 1], [120, 150, 2], [40, 432, 3]] }, s: ['Ngồi sát khung cửa, xoay mặt nghiêng ra ngoài', 'Chạm vào cảnh ngoài cửa trên màn hình cho rõ', 'Quay chậm từ trong phòng ra cửa'], n: 'Cửa nằm trong homestay hoặc quán ở Lô Lô Chải: hỏi chủ nhà trước khi vào chụp.' },
+  { id: 'nhay', far: 1, t: 'Nhảy lên là đổi cảnh', at: ['dongvan', 'congtroi'], w: 'Cả đoàn', v: '1,3 triệu', vid: 'deynininiii/video/7557705592605838600', img: 'dongvan', c: { f: row('mJump', 'gJump', X8, 462, .92), tag: [[96, 344, 1], [234, 344, 2], [330, 232, 3]], lab: [[190, 217, 'Đổi cảnh ở đây']] }, s: ['Đứng hàng ngang, đếm đến 3 rồi cùng nhảy', 'Tới nơi khác đứng đúng chỗ cũ, nhảy lại', 'Cắt lúc đang ở trên không rồi ghép hai cảnh'], n: 'Nhảy trên nền phẳng, xa mép dốc.' },
+  { id: 'caydon', t: 'Chụp với cây cô đơn', at: [], w: 'Một mình, cặp đôi', vt: '249 nghìn lượt thích', vid: 'samnguyenphoto/video/7090463736900668698', img: 'mapileng', c: {}, s: ['Đứng trước gốc cây, cách thân cây vài bước', 'Một tay để ngang ngực, mặt nghiêng', 'Người chụp ngồi thấp, lấy trọn tán cây'], n: 'Hỏi homestay ở Đồng Văn hoặc Mèo Vạc đường tới cây. Chỗ này thường phải xếp hàng.' },
+  { id: 'cuatron', t: 'Ngồi bên khung cửa tròn', at: ['lolo'], w: 'Một mình, cặp đôi', v: '1,1 triệu', vid: 'ngthugiang.02/video/7467554718093511944', img: 'lolo', c: {}, h: 'tron', s: ['Ngồi tựa bên cửa sổ tròn, nhìn ra ngoài', 'Cầm ly nước hoặc quyển sách', 'Quay chậm từ trong phòng ra cửa'], n: 'Cửa sổ nằm trong homestay ở Lô Lô Chải: hỏi chủ nhà trước khi vào chụp.' },
+  { id: 'khan', t: 'Các kiểu với khăn thổ cẩm', at: ['dongvan', 'lolo'], w: 'Một mình', vid: 'truclinn0309/video/7718082089123450164', img: 'dongvan', c: {}, s: ['Mua hoặc thuê một chiếc khăn ở chợ Đồng Văn', 'Xem video, chọn 2 kiểu quấn dễ nhất', 'Đứng trước tường đất hoặc tường đá cho nổi màu'] },
+  { id: 'daily', t: 'Đi bộ kiểu đời thường', at: ['meovac', 'lolo'], w: 'Hai bạn', v: '44 nghìn', vid: 'caothuhue01/video/7706167022559808789', img: 'lolo', c: {}, s: ['Hai bạn đi từ hai phía lại gần nhau', 'Quấn khăn thổ cẩm, vừa đi vừa cười', 'Giữ máy yên một chỗ, quay cả lối đi'] },
   { id: 'thuyen', t: 'Tạo dáng trên thuyền', at: ['tusan'], w: 'Ai cũng hợp', v: '980 nghìn', vid: 'leechieee/video/7338063886261767445', pose: 'tusan', s: ['Ngồi ở mũi thuyền, mặc đồ sáng màu', 'Tay hoặc thân tạo thành đường chéo', 'Để người lệch một bên, chừa cảnh bên kia'], n: 'Luôn mặc áo phao và ngồi khi thuyền chạy.' },
-  { id: 'congluc', t: 'Truyền công lực rồi ngã', at: ['bacsum', 'lolo'], w: '3 người trở lên', v: '330 nghìn', vid: 'mihaydidau/video/7700247999439441170', img: 'bacsum', c: { f: row('mFall', 'gFall', X8.map(function (x) { return x - 8; }), 458, 1.1), tag: [[30, 372, 1], [187, 372, 2], [330, 440, 3]] }, s: ['Ngồi thành một hàng, cùng nhìn về một phía', 'Người sau đặt tay lên lưng người trước, làm mặt nghiêm', 'Đúng nhịp thì đẩy nhẹ, cả hàng ngã theo'], n: 'Chỉ làm trên bãi cỏ phẳng, xa mép dốc.' },
   { id: 'saulung', t: 'Quay sau lưng ở mũi thuyền', at: ['tusan'], w: 'Cặp đôi', v: '222 nghìn', vid: 'khamphahagiang.68/video/7694888473106468117', pose: 'tusan', pm: 'doi', s: ['Hai người ngồi ở mũi thuyền, quay lưng lại máy', 'Người quay ngồi giữa thuyền, để hai vách núi hai bên', 'Quay chậm, từ từ phóng to vào hai người'], n: 'Mặc áo phao. Trong video có người đứng, nhưng thuyền lắc nên ngồi cho chắc.' },
-  { id: 'dang2', t: '10 dáng cho hai người', at: ['rungthong', 'pao'], w: '2 người', v: '136 nghìn', vid: 'daiadventure/video/7518387374733233424', img: 'rungthong', c: { f: [['mPoint', 214, 452, 1.5], ['gHat', 268, 452, 1.5]], tag: [[166, 290, 1], [318, 330, 2], [320, 120, 3]] }, s: ['Xem video, chọn 3 dáng cả hai đều thích', 'Tập trước ở nhà cho quen', 'Tới nơi chụp liền 3 dáng, mỗi dáng vài tấm'] },
-  { id: 'dang4', t: '10 dáng cho nhóm bốn', at: ['congtroi', 'lungcu'], w: '4 người', v: '94 nghìn', vid: 'duc.newyen/video/7696112275911953696', img: 'congtroi', c: { f: [['mUp', 56, 440, 1.35], ['g', 108, 440, 1.35], ['m', 160, 440, 1.35], ['mSitUp', 108, 462, 1.3]], tag: [[24, 320, 1], [214, 400, 2], [238, 330, 3]] }, s: ['Chia đoàn thành hai nhóm bốn người', 'Mỗi nhóm chọn 3 dáng trong video', 'Nhóm này chụp cho nhóm kia'] },
+  { id: 'dang4', far: 1, t: '10 dáng cho nhóm bốn', at: ['congtroi', 'lungcu'], w: '4 người', v: '94 nghìn', vid: 'duc.newyen/video/7696112275911953696', img: 'congtroi', c: { f: [['mUp', 56, 440, 1.35], ['g', 108, 440, 1.35], ['m', 160, 440, 1.35], ['mSitUp', 108, 462, 1.3]], tag: [[24, 320, 1], [214, 400, 2], [238, 330, 3]] }, s: ['Chia đoàn thành hai nhóm bốn người', 'Mỗi nhóm chọn 3 dáng trong video', 'Nhóm này chụp cho nhóm kia'] },
   { id: 'nghi-that', t: 'Ảnh mình nghĩ và ảnh thật', at: ['congtroi', 'mapileng'], w: 'Ai cũng hợp', v: '69 nghìn', vid: 'ellajohnstonex/video/7706810604966661398', img: 'congtroi', c: { x: SPLITX, f: [['gOpen', 90, 222, 1.2], ['mFold', 290, 460, 1.3]], tag: [[34, 40, 1], [34, 274, 2], [340, 234, 3]], lab: [[54, 25, 'Mình nghĩ'], [54, 259, 'Thực tế']] }, s: ['Quay một đoạn tạo dáng thật đẹp, thật nghiêm túc', 'Quay cảnh thật: sương mù, áo mưa, tóc rối', 'Ghép hai đoạn liền nhau'], n: 'Rất hợp nếu gặp mưa phùn hay sương mù đầu tháng 3.' },
-  { id: 'channui', t: 'Từ chân núi lên tới đỉnh', at: ['lungcu'], w: '2 đến 3 người', v: '59 nghìn', vid: 'mihaydidau/video/7692038324315475208', img: 'lungcu', c: { f: [['mFold', 60, 458, 1.45], ['gFold', 108, 458, 1.45], ['mFold', 214, 408, .5], ['gFold', 232, 408, .5]], line: 'M150 430C180 440 230 440 236 416', tag: [[24, 330, 1], [250, 356, 2], [252, 70, 3]] }, s: ['Đứng dưới chân cột cờ, làm một dáng thật ngầu', 'Leo lên tới trên, đứng lại đúng dáng đó', 'Ghép hai cảnh liền nhau'] },
   { id: 'co', t: 'Chụp với cờ trên đèo', at: ['mapileng', 'lungcu'], w: 'Một mình', v: '49 nghìn', vid: 'samnguyenphoto/video/7485670248121650437', pose: 'mapileng', pm: 'minh', s: ['Mang theo một lá cờ nhỏ', 'Đứng chỗ thoáng, giơ cờ cao, đợi gió', 'Quay từ trước, từ sau và từ xa rồi ghép lại'], n: 'Đứng trong lan can.' },
-  { id: 'lendo', t: 'Lên đồ ở Dốc Thẩm Mã', at: ['thamma'], w: 'Một mình, cặp đôi', vid: 'samnguyenphoto/video/7474908544156880183', img: 'thamma', c: { f: [['gWalk', 270, 455, 1.65]], line: 'M4 366C40 346 74 316 108 288C130 274 166 278 206 290', tag: [[318, 312, 1], [224, 400, 2], [28, 232, 3]], lab: [[46, 217, 'Khúc cua làm nền']] }, s: ['Mặc đồ nổi màu hoặc thuê đồ dân tộc', 'Đi chậm trong điểm ngắm, ngoái đầu nhìn máy', 'Quay từ đầu tới chân rồi kéo ra cảnh rộng'], n: 'Quay ở bãi ngắm cảnh, không đi giữa đường.' }
 ];
-window.POSE = { svg: svg, P: POSES, T: TRENDS, R: REAL, V: VID };
+window.POSE = { svg: svg, P: POSES, T: TRENDS, S: SAMPLES };
 })();

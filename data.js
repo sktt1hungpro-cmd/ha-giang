@@ -8,7 +8,7 @@
    ============================================================ */
 window.TRIP = {
   title: 'Hà Giang 4N3Đ',
-  version: '0.4 (22/12/2026)',
+  version: '0.5 (23/12/2026)',
   speedKmh: 25,
   offRouteM: 400,      // lệch tuyến quá bao nhiêu mét thì cảnh báo
   arriveM: 150,        // vào trong bán kính này coi như đã tới

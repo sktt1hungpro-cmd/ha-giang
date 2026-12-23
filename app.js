@@ -113,38 +113,62 @@ function row(a, i, b, small, cls) { return '<button class="row" data-a="' + a + 
 function linkRow(h, i, b, small) { return '<a class="row" ' + ext(h) + '><span class="ic">' + ic(i) + '</span><span><b>' + b + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</span><i class="chev">' + ic('chev') + '</i></a>'; }
 
 /* ================= TẠO DÁNG và TREND ================= */
-var MODES = [['doi', 'Cặp đôi'], ['minh', 'Một mình'], ['doan', 'Cả đoàn']], EDGE = { bacsum: 1, congtroi: 1, thamma: 1, mapileng: 1 };
+var EDGE = { bacsum: 1, congtroi: 1, thamma: 1, mapileng: 1 };
 function pic(file, comp, h, mini) { return '<span class="pose" style="aspect-ratio:375/' + (h || 469) + '"><img src="photos/' + file + '" alt="" ' + (mini ? 'loading="lazy"' : '') + '>' + PO.svg(comp, h, mini) + '</span>'; }
 function posePic(id, m, mini) { var p = PO.P[id]; return pic('d-' + id + '.webp', p.m[m], p.h, mini); }
-function trendPic(t, mini) { return t.pose ? posePic(t.pose, t.pm || 'minh', mini) : pic(t.hero ? PH[t.img].f : 'd-' + t.img + '.webp', t.c, 0, mini); }
 function vurl(v) { return 'https://www.tiktok.com/@' + v; }
-function realKey(id, m) { var a = PO.R[id], k2 = a && a[{ doi: 0, minh: 1, doan: 2 }[m]]; return k2 && k2 !== '-' ? k2 : ''; }
-var showReal = false;
+var PLAY = '<i class="play">' + ic('play') + '</i>';
+function still(file, h, badge) { return '<span class="pose" style="aspect-ratio:375/' + (h || 469) + '"><img src="photos/' + file + '" alt="" loading="lazy">' + (badge ? PLAY : '') + '</span>'; }
+function sceneOf(id) { return PO.P[id] ? 'd-' + id + '.webp' : PH[id] ? PH[id].f : 'mapileng.webp'; }
+// video thật của TikTok, phát ngay trong app. Mất mạng (hoặc bản APK không có quyền mạng) thì hiện ảnh nơi đó và nút mở TikTok.
+function video(v, scene) {
+  if (IN_APP || !navigator.onLine) return '<a class="novid" ' + ext(vurl(v)) + '>' + still(scene, 469, 1) + '<b>' + (IN_APP ? 'Bấm để xem trong TikTok' : 'Cần có mạng để xem video') + '</b></a>';
+  return '<div class="vid">' + still(scene, 469) + '<b>Đang mở video…</b><iframe src="https://www.tiktok.com/embed/v2/' + v.split('/').pop() + '" title="Video mẫu trên TikTok" allow="fullscreen; encrypted-media" allowfullscreen></iframe></div>';
+}
+function trendPic(t, mini) { var f = t.h ? 'h-' + t.h + '.webp' : t.hero ? PH[t.img].f : 'd-' + (t.pose || t.img) + '.webp'; return mini ? still(f, 469, 1) : video(t.vid, f); }
 function trendsAt(id) { return PO.T.filter(function (t) { return t.at.indexOf(id) >= 0; }); }
 function trend(id) { return PO.T.filter(function (t) { return t.id === id; })[0]; }
 function place(id) { return id === 'hg' ? 'Lúc xuất phát' : STOP[id].name.replace('Ngủ ở phố', 'Phố').replace('Ngủ ở ', '').replace('Thuyền sông', 'Sông'); }
 function steps(a) { return '<ol class="steps">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>'; }
 function seg(items, cur, act) { return '<div class="seg">' + items.map(function (m) { var on = String(m[0]) === String(cur); return '<button data-a="' + act + ':' + m[0] + '" aria-pressed="' + on + '" class="' + (on ? 'on' : '') + '">' + m[1] + '</button>'; }).join('') + '</div>'; }
-function credit(c) { return c ? '<p class="credit" style="margin:18px 0 0">Ảnh nền: ' + esc(c.by) + ', ' + esc(c.lic) + '. Hình người vẽ minh họa.</p>' : ''; }
 function card(a, p, b, small, em, cls) { return '<button class="pcard ' + (cls || '') + '" data-a="' + a + '">' + p + '<span class="x"><b>' + esc(b) + '</b>' + (small ? '<small>' + esc(small) + '</small>' : '') + (em ? '<em>' + esc(em) + '</em>' : '') + '</span><i class="chev">' + ic('chev') + '</i></button>'; }
-function poseCard(id) { return PO.P[id] ? card('pose:' + id, posePic(id, S.pm, 1), 'Tạo dáng ở đây', 'Cặp đôi, một mình, cả đoàn') : ''; }
-function trendRow(t) { var d = S.tr[t.id]; return card('trend:' + t.id, trendPic(t, 1), t.t, d ? 'Đã quay' : t.at.slice(0, 2).map(place).join(', '), t.v && !d ? t.v + ' lượt xem' : '', d ? 'fin' : ''); }
-function trendsHere(id) { var a = trendsAt(id); return a.length ? '<h3 class="h">Trend quay ở đây</h3>' + a.map(trendRow).join('') : ''; }
-var curPose = '';
-function poseBody() {
-  var rk = realKey(curPose, S.pm), real = rk && showReal, big = real ? '<span class="pose" style="aspect-ratio:375/469"><img src="photos/r-' + rk + '.webp" alt="Người thật tạo dáng này"></span>' : posePic(curPose, S.pm);
-  var small = rk ? '<button class="pip' + (PO.P[curPose].h && !real ? ' sm' : '') + '" data-a="real" aria-label="Đổi giữa hình vẽ và người thật">' + (real ? posePic(curPose, S.pm, 1) : '<span class="pose" style="aspect-ratio:375/469"><img src="photos/r-' + rk + '.webp" alt=""></span>') + '<b>' + (real ? 'Hình vẽ' : 'Người thật') + '</b></button>' : '';
-  return '<div class="stage">' + big + small + '</div><div class="pad" style="padding-top:12px">' + seg(MODES, S.pm, 'pm') + steps(PO.P[curPose].m[S.pm].s) + (EDGE[curPose] ? strip('gray', 'alert', 'Luôn đứng trong lan can, xa mép vực.') : '') + (PO.V[curPose] ? '<a class="go" ' + ext(vurl(PO.V[curPose])) + '>' + ic('play') + 'Xem video quay ở đây</a>' : '') + trendsHere(curPose) + credit(PD[curPose] || PH[curPose]) + (rk ? '<p class="credit" style="margin:4px 0 0">Ảnh người thật: ' + esc(window.REAL_PHOTOS[rk].by) + ', Unsplash. Không chụp ở Hà Giang, chỉ để xem dáng.</p>' : '') + '</div>';
+function samPic(id) { var a = PO.S[id], m = a.filter(function (x) { return x.img; })[0]; return m ? still('h-' + m.img + '.webp', 469) : still(sceneOf(id), 469, 1); }
+var KIEU = [['minh', 'Một mình'], ['doi', 'Hai người'], ['nhom', 'Nhóm'], ['canh', 'Cảnh']];
+function kinds(id) { var t = KIEU.filter(function (k) { return PO.S[id].some(function (x) { return x.k === k[0]; }); }).map(function (k) { return k[1].toLowerCase(); }).join(', '); return t.charAt(0).toUpperCase() + t.slice(1); }
+function poseCard(id) { return PO.S[id] ? card('pose:' + id, samPic(id), 'Ảnh mẫu để chụp theo', kinds(id)) : ''; }
+// dải ảnh nhỏ để chọn mẫu
+function thumbs(id, cur) { return '<div class="thumbs">' + PO.S[id].map(function (x, i) { var on = i === cur; return '<button data-a="sam:' + i + '" aria-pressed="' + on + '" class="' + (on ? 'on' : '') + '">' + (x.img ? still('h-' + x.img + '.webp', 375) : still(sceneOf(id), 375, 1)) + '<span>' + esc(x.t) + '</span></button>'; }).join('') + '</div>'; }
+// kho ảnh, lọc theo kiểu
+function album() {
+  var k = S.kd || 'minh', h = '<div class="chips">' + KIEU.map(function (x) { return '<button data-a="kd:' + x[0] + '" aria-pressed="' + (x[0] === k) + '" class="' + (x[0] === k ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div><div class="grid">', A = ['', ''];
+  T.days.forEach(function (d) { d.stops.forEach(function (s) { (PO.S[s.id] || []).forEach(function (x, i) { if (x.k === k) A[x.img ? 0 : 1] += '<button data-a="samp:' + s.id + '.' + i + '">' + (x.img ? still('h-' + x.img + '.webp', 469) : still(sceneOf(s.id), 469, 1)) + '<b>' + esc(x.t) + '</b><small>' + (/không ghi rõ|chỉ ghi/.test(x.n) ? 'Gợi ý cho ' : '') + esc(place(s.id)) + '</small></button>'; }); }); });
+  return h + A.join('') + '</div>';
 }
+function trendRow(t) { var d = S.tr[t.id]; return card('trend:' + t.id, trendPic(t, 1), t.t, d ? 'Đã quay' : t.at.length ? t.at.slice(0, 2).map(place).join(', ') : 'Hỏi homestay đường tới', !d && (t.v || t.vt) ? t.vt || t.v + ' lượt xem' : '', d ? 'fin' : ''); }
+function trendsHere(id) { var a = trendsAt(id); return a.length ? '<h3 class="h">Trend quay ở đây</h3>' + a.map(trendRow).join('') : ''; }
+var curPose = '', curSam = 0;
+function poseBody() {
+  var a = PO.S[curPose], x = a[curSam] || a[0], src = x.img ? window.HG_PHOTOS[x.img] : null;
+  return (x.img ? '<span class="pose" style="aspect-ratio:375/' + x.h + '"><img src="photos/h-' + x.img + '.webp" alt="' + esc(src.alt) + '"></span>' : video(x.vid, sceneOf(curPose))) +
+    '<div class="pad" style="padding-top:12px">' + (a.length > 1 ? thumbs(curPose, curSam) : '') + '<h3 class="h" style="margin-top:16px">' + (x.k === 'canh' ? 'Cách chụp cảnh này' : 'Làm theo ' + (x.img ? 'ảnh' : 'video') + ' này') + '</h3>' + steps(x.s) +
+    (EDGE[curPose] ? strip('gray', 'alert', 'Luôn đứng trong lan can, xa mép vực.') : '') + (x.n ? '<p class="k" style="font-size:16px;margin-top:14px">' + esc(x.n) + '</p>' : '') +
+    (x.vid ? '<a class="done" ' + ext(vurl(x.vid)) + '>' + ic('play') + 'Mở trong TikTok</a>' : '') +
+    (PO.P[curPose] ? '<div style="margin-top:12px">' + row('sodo:' + curPose, 'list', 'Cách xếp chỗ cho 8 người', 'Hình vẽ minh họa') + '</div>' : '') + trendsHere(curPose) +
+    (src ? '<p class="credit" style="margin:18px 0 0">Ảnh: ' + esc(src.by) + ', Pexels</p>' : '') + '</div>';
+}
+function openPose(id, n) { curSam = n; open(place(id), function () { curPose = id; return '<div id="pbox">' + poseBody() + '</div>'; }); showThumb(); }
+function showThumb() { var b = document.querySelector('.thumbs .on'); if (b) b.parentNode.scrollLeft = b.offsetLeft - 60; }
+function sodoSheet(id) { var c = PO.P[id].m.doan; return posePic(id, 'doan') + '<div class="pad" style="padding-top:12px">' + steps(c.s) + strip('gray', 'tip', 'Hình vẽ để dễ xếp chỗ, chưa có ai chụp thử. Tới nơi cứ chỉnh lại cho đẹp.') + '</div>'; }
 function trendSheet(id) {
-  var t = trend(id), img = t.pose || t.img;
-  return trendPic(t) + '<div class="pad" style="padding-top:14px"><p class="big">' + esc(t.t) + '</p><p class="k">' + esc(t.w) + (t.v ? '. Video mẫu có ' + t.v + ' lượt xem.' : '.') + '</p>' + steps(t.s) + (t.n ? strip('gray', 'alert', esc(t.n)) : '') +
-    '<a class="go" ' + ext(vurl(t.vid)) + '>' + ic('play') + 'Mở video mẫu</a><button class="done" data-a="shot:' + id + '">' + ic('check') + (S.tr[id] ? 'Bỏ đánh dấu đã quay' : 'Đã quay xong') + '</button>' + credit(t.hero ? PH[img] : PD[img] || PH[img]) + '</div>';
+  var t = trend(id);
+  return trendPic(t) + '<div class="pad" style="padding-top:14px"><p class="big">' + esc(t.t) + '</p><p class="k">' + esc(t.w) + (t.v || t.vt ? '. Video mẫu có ' + (t.vt || t.v + ' lượt xem') : '') + '.' + (t.far ? ' Video này quay ở nơi khác, không phải Hà Giang.' : '') + '</p>' + steps(t.s) + (t.n ? strip('gray', 'alert', esc(t.n)) : '') +
+    '<a class="go" ' + ext(vurl(t.vid)) + '>' + ic('play') + 'Mở trong TikTok</a><button class="done" data-a="shot:' + id + '">' + ic('check') + (S.tr[id] ? 'Bỏ đánh dấu đã quay' : 'Đã quay xong') + '</button>' + '</div>';
 }
 function shootBody() {
-  var h = '<div class="pad">' + seg([[0, 'Tạo dáng'], [1, 'Trend']], S.sh, 'sh');
-  if (!+S.sh) T.days.forEach(function (d, i) { var a = d.stops.filter(function (s) { return PO.P[s.id]; }); if (a.length) h += '<h3 class="h">Ngày ' + (i + 1) + '</h3>' + a.map(function (s) { return card('pose:' + s.id, posePic(s.id, S.pm, 1), place(s.id)); }).join(''); });
-  else h += PO.T.map(trendRow).join('') + '<p class="k" style="font-size:15px;margin-top:16px">Lượt xem của một video trên TikTok, xem ngày 22/12/2026. Trend đổi nhanh, gần ngày đi nhớ xem lại.</p>';
+  var h = '<div class="pad">' + seg([[0, 'Theo nơi'], [2, 'Theo kiểu'], [1, 'Trend']], S.sh, 'sh');
+  if (!+S.sh) T.days.forEach(function (d, i) { var a = d.stops.filter(function (s) { return PO.S[s.id]; }); if (a.length) h += '<h3 class="h">Ngày ' + (i + 1) + '</h3>' + a.map(function (s) { return card('pose:' + s.id, samPic(s.id), place(s.id), kinds(s.id), PO.S[s.id].length + ' mẫu'); }).join(''); });
+  else if (+S.sh === 2) h += album();
+  else h += '<h3 class="h">Quay ở Hà Giang</h3>' + PO.T.filter(function (t) { return !t.far; }).map(trendRow).join('') + '<h3 class="h">Cho cả đoàn, video quay nơi khác</h3>' + PO.T.filter(function (t) { return t.far; }).map(trendRow).join('') + '<p class="k" style="font-size:15px;margin-top:16px">Lượt xem của một video trên TikTok, xem ngày 22/12/2026. Trend đổi nhanh, gần ngày đi nhớ xem lại.</p>';
   return h + '</div>';
 }
 
@@ -184,7 +208,7 @@ function todoCard() {
 }
 function homeBefore(P) {
   return photo('mapileng') + '<div class="pad center"><p class="k">Còn</p><p class="count">' + P.left + '</p><p class="mid"><b>ngày nữa lên đường</b></p><p class="k">' + WD[addD(dt(S.day1), -1).getDay()] + ', ' + dm(addD(dt(S.day1), -1)) + '</p>' + todoCard() +
-    '<div style="margin-top:20px">' + row('shoot', 'cam', 'Cách tạo dáng và trend', 'Xem trước cho háo hức') + '</div><button class="quiet" data-a="demoOn">Xem thử lúc đang đi</button></div>';
+    '<div style="margin-top:20px">' + row('shoot', 'cam', 'Ảnh mẫu chụp ở Hà Giang', 'Xem trước cho háo hức') + '</div><button class="quiet" data-a="demoOn">Xem thử lúc đang đi</button></div>';
 }
 function homeLeave() {
   return photo('mapileng') + '<div class="pad center"><p class="big">Hôm nay lên đường!</p><p class="mid" style="font-size:18px">Chiều bay ra Hà Nội, tối lên xe đêm đi Hà Giang. Ngủ sớm trên xe nhé.</p>' + todoCard() + '</div>';
@@ -225,7 +249,7 @@ function homeTrip(P) {
   else h += strip('ok', 'check', 'Đang kịp giờ');
   h += '<div style="margin-top:12px">';
   if (!pos && !Q.sim) h += row('gps', 'pin', 'Bật vị trí', 'Để app tự biết bạn đã tới đâu');
-  if (PO.P[nx.id]) h += row('pose:' + nx.id, 'cam', 'Xem trước cách tạo dáng');
+  if (PO.S[nx.id]) h += row('pose:' + nx.id, 'cam', 'Xem ảnh mẫu để chụp theo');
   else if (nx.spot || nx.tip) h += row('stop:' + nx.id, 'cam', nx.kind === 'must' ? 'Xem trước chỗ chụp' : 'Xem thêm');
   var nf = D.fuel.filter(function (f) { return f.cum > w.cum + 300; })[0];
   if (nf) h += linkRow(gmDir(nf.ll), 'fuel', 'Cây xăng phía trước', 'Còn ' + km(nf.cum - w.cum));
@@ -247,7 +271,6 @@ function homeAt(D, s, now) {
   if (s.tip) h += '<div class="sec"><h3>' + ic('tip') + 'Mẹo</h3><p>' + esc(s.tip) + '</p></div>';
   if (s.warn) h += '<div class="sec bad"><h3>' + ic('alert') + 'Cẩn thận</h3><p>' + esc(s.warn) + '</p></div>';
   h += trendsHere(s.id);
-  if (PO.V[s.id]) h += '<div style="margin-top:12px">' + linkRow(vurl(PO.V[s.id]), 'play', 'Xem video quay ở đây') + '</div>';
   return h + '<button class="quiet" data-a="undo:' + s.id + '">Bấm nhầm, chưa tới</button></div>';
 }
 function homeNight(D) {
@@ -286,7 +309,7 @@ function stopSheet(id) {
   if (s.warn) h += '<div class="sec bad"><h3>' + ic('alert') + 'Cẩn thận</h3><p>' + esc(s.warn) + '</p></div>';
   if (s.tip) h += '<div class="sec"><h3>' + ic('tip') + 'Mẹo</h3><p>' + esc(s.tip) + '</p></div>';
   if (s.conf === 'y' && s.kind === 'must') h += strip('gray', 'pin', 'Bản đồ dẫn tới gần đúng chỗ. Tới nơi nhớ nhìn quanh và so với ảnh.');
-  h += trendsHere(id) + '<div style="margin-top:14px">' + (PO.V[id] ? linkRow(vurl(PO.V[id]), 'play', 'Xem video quay ở đây', 'Để so với chỗ bạn đứng') : '') + '</div>';
+  h += trendsHere(id) + '<div style="margin-top:14px">' + '' + '</div>';
   if (s.kind !== 'opt') h += '<button class="quiet" data-a="toggle:' + id + '">' + (done(s) ? 'Bỏ đánh dấu đã tới' : 'Đánh dấu đã tới') + '</button>';
   return h + '</div>';
 }
@@ -298,7 +321,7 @@ function prep() {
   var full = function (a, b) { return a >= b ? 'ok' : ''; };
   h += row('books', 'cal', 'Việc cần đặt trước', 'Xong ' + nb + ' trong ' + T.bookings.length, full(nb, T.bookings.length)) + row('stays', 'bed', 'Chỗ ngủ 3 đêm', ns ? 'Đã ghi ' + ns + ' trong 3' : 'Chưa ghi chỗ nào', full(ns, 3));
   T.prep.forEach(function (g, i) { var n = g.items.filter(function (_, j) { return S.prep[i + '.' + j]; }).length; h += row('prep:' + i, ['bag', 'phone', 'bag', 'moto', 'bag'][i], esc(g.g), 'Xong ' + n + ' trong ' + g.items.length, full(n, g.items.length)); });
-  h += '<h3 class="h">Chụp ảnh, quay video</h3>' + row('shoot', 'cam', 'Cách tạo dáng và trend', Object.keys(PO.P).length + ' nơi, ' + PO.T.length + ' trend');
+  h += '<h3 class="h">Chụp ảnh, quay video</h3>' + row('shoot', 'cam', 'Ảnh mẫu chụp ở Hà Giang', Object.keys(window.HG_PHOTOS).length + ' ảnh, ' + PO.T.length + ' trend');
   h += '<h3 class="h">Nên đọc một lần</h3>' + row('txt:rules', 'moto', 'Luật đi 4 xe') + row('txt:culture', 'home', 'Phong tục ở bản') + row('txt:march', 'hill', 'Tháng 3 ở Hà Giang');
   h += '<h3 class="h">Khác</h3>' + row('date', 'cal', 'Ngày đi', S.day1 ? 'Rời Đà Nẵng ' + dm(addD(dt(S.day1), -1)) + ', về ' + dm(addD(dt(S.day1), 4)) : 'Chưa chọn') + row('about', 'list', 'Nguồn ảnh và bản đồ');
   return h + '</div>';
@@ -320,7 +343,7 @@ function sosSheet() {
 }
 function about() {
   var h = '<div class="pad"><p style="margin-top:0">Vị trí và đường đi: © những người đóng góp OpenStreetMap, tính đường bằng OSRM. Giờ tính theo tốc độ trung bình ' + T.speedKmh + ' km/giờ. Homestay, giá và lịch chợ có thể đã đổi, nhớ hỏi lại trước khi đi.</p><h3 class="h">Ảnh</h3><p class="k" style="font-size:15px">Ảnh đã được cắt và thu nhỏ.</p><ul class="txt" style="font-size:15px">';
-  Object.keys(PH).map(function (k) { return PH[k]; }).concat(Object.keys(PD).map(function (k) { return PD[k]; }), Object.keys(window.REAL_PHOTOS).map(function (k) { return window.REAL_PHOTOS[k]; })).forEach(function (p) { h += '<li>' + esc(p.alt) + ': <a ' + ext(p.page) + '>' + esc(p.by) + '</a>, ' + (p.licurl ? '<a ' + ext(p.licurl) + '>' + esc(p.lic) + '</a>' : esc(p.lic)) + '</li>'; });
+  Object.keys(PH).map(function (k) { return PH[k]; }).concat(Object.keys(PD).map(function (k) { return PD[k]; }), Object.keys(window.HG_PHOTOS).map(function (k) { return window.HG_PHOTOS[k]; })).forEach(function (p) { h += '<li>' + esc(p.alt) + ': <a ' + ext(p.page) + '>' + esc(p.by) + '</a>, ' + (p.licurl ? '<a ' + ext(p.licurl) + '>' + esc(p.lic) + '</a>' : esc(p.lic)) + '</li>'; });
   return h + '</ul><p class="k" style="font-size:15px">Phiên bản ' + esc(T.version) + '</p></div>';
 }
 function dateSheet() { return '<div class="pad"><label class="f" style="margin-top:0">Ngày rời Đà Nẵng<input type="date" id="dd" value="' + (S.day1 ? iso(addD(dt(S.day1), -1)) : '2027-03-04') + '"></label><p class="k" style="margin-top:12px">Nên đi vào thứ 5: như vậy sáng Chủ nhật bạn ở Đồng Văn, đúng ngày chợ phiên.</p><button class="go" data-a="dateok">' + ic('check') + 'Chọn ngày này</button></div>'; }
@@ -424,12 +447,14 @@ var A = {
   skip: function (id) { S.skip[key(STOP[id])] = 1; save(); renderMain(); scrollTo(0, 0); toast('Đã bỏ qua ' + STOP[id].name + '.'); },
   toggle: function (id) { var k2 = key(STOP[id]); if (S.checks[k2]) delete S.checks[k2]; else S.checks[k2] = Date.now(); if (S.at && S.at.id === id) S.at = null; save(); close(); },
   stop: function (id) { open(STOP[id].name, function () { return stopSheet(id); }); },
-  pose: function (id) { showReal = false; open('Tạo dáng: ' + place(id), function () { curPose = id; return '<div id="pbox">' + poseBody() + '</div>'; }); },
-  real: function () { showReal = !showReal; $('#pbox').innerHTML = poseBody(); },
-  pm: function (m) { S.pm = m; save(); $('#pbox').innerHTML = poseBody(); },
+  pose: function (id) { openPose(id, 0); },
+  samp: function (v) { v = v.split('.'); openPose(v[0], +v[1]); },
+  kd: function (k) { S.kd = k; save(); $('#sheet').lastElementChild.innerHTML = shootBody(); $('#sheet').scrollTop = 0; },
+  sam: function (i) { curSam = +i; $('#pbox').innerHTML = poseBody(); $('#sheet').scrollTop = 0; showThumb(); },
+  sodo: function (id) { open('Xếp chỗ cho 8 người', function () { return sodoSheet(id); }); },
   trend: function (id) { open('Trend', function () { return trendSheet(id); }); },
   shot: function (id) { if (S.tr[id]) delete S.tr[id]; else { S.tr[id] = Date.now(); toast('Đã quay xong một trend!'); } save(); close(); },
-  shoot: function () { open('Tạo dáng và trend', shootBody); },
+  shoot: function () { open('Chụp và quay ở Hà Giang', shootBody); },
   sh: function (i) { S.sh = +i; save(); $('#sheet').lastElementChild.innerHTML = shootBody(); $('#sheet').scrollTop = 0; },
   day: function (i) { selDay = +i; renderMain(); },
   eve: function () { var d = T.days[selDay]; open('Buổi tối', function () { return '<div class="pad"><p class="big">' + esc(d.eveningShort) + '</p><p class="mid" style="font-size:18px">' + esc(d.evening) + '</p></div>'; }); },
